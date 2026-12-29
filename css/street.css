@@ -1,0 +1,106 @@
+/* The Saigon street on the home page, the shops on the other pages, and things borrowed from the street:
+   striped awnings and the blue house number. Works together with js/hour.js and js/street.js. */
+
+/* ---------- The sky, by the hour ---------- */
+:root { --sky: linear-gradient(#55aaee, #8ccaf6 38%, #c6e7f9 68%, #fdf0d2); --sky-ink: #06283f; --name: #98001d; --name-edge: #fff3cf; --far: #9ccdea; --far-2: #cfe6ee; }
+:root[data-hour=dusk] { --sky: linear-gradient(#231f5c, #5b3384 26%, #a94488 46%, #ee6f6a 66%, #ffb46a 84%, #ffd08a); --sky-ink: #fff; --name: #ffd34d; --name-edge: #7a1433; --far: #a8487f; --far-2: #e8785f; }
+:root[data-hour=night] { --sky: linear-gradient(#050a22, #0d1a49 36%, #23327a 66%, #51498f 88%, #7a5590); --sky-ink: #eef3ff; --name: #ffc52f; --name-edge: #8a1530; --far: #16245a; --far-2: #35407f; }
+
+.hero { position: relative; isolation: isolate; overflow: hidden; min-height: max(calc(100svh - 72px), calc(33.5vw + 408px)); padding: 26px 20px 0; background: var(--sky); color: var(--sky-ink); text-align: center; touch-action: pan-y; }
+.hero > * { position: relative; }
+.stars, .sun, .clouds, .skyline, .fireworks { position: absolute !important; pointer-events: none; }
+.stars { inset: 0; opacity: 0; background-image: radial-gradient(1.5px 1.5px at 22px 34px, #fff, transparent), radial-gradient(1px 1px at 88px 120px, #fff, transparent), radial-gradient(2px 2px at 164px 62px, #ffe9b8, transparent), radial-gradient(1px 1px at 230px 148px, #fff, transparent), radial-gradient(1.5px 1.5px at 292px 22px, #cfe0ff, transparent), radial-gradient(1px 1px at 346px 96px, #fff, transparent); background-size: 380px 190px; -webkit-mask: linear-gradient(#000 30%, transparent 62%); mask: linear-gradient(#000 30%, transparent 62%); }
+[data-hour=night] .stars { opacity: .9; } [data-hour=dusk] .stars { opacity: .35; }
+.sun { width: 100px; height: 100px; border-radius: 50%; left: 12.5%; top: 40px; background: #fff8dc; box-shadow: 0 0 60px 26px rgba(255, 240, 180, .75), 0 0 180px 90px rgba(255, 236, 170, .4); }
+[data-hour=dusk] .sun { left: 31%; top: 43%; background: #ffe3a0; box-shadow: 0 0 70px 30px rgba(255, 190, 110, .7), 0 0 220px 120px rgba(255, 140, 90, .45); }
+[data-hour=night] .sun { width: 78px; height: 78px; left: 13.5%; top: 46px; background: radial-gradient(circle at 34% 40%, #e3dcc0 0 9%, transparent 10%), radial-gradient(circle at 62% 62%, #e6dfc6 0 13%, transparent 14%), radial-gradient(circle at 58% 26%, #e9e2ca 0 6%, transparent 7%), #fbf5df; box-shadow: 0 0 50px 14px rgba(220, 228, 255, .35), 0 0 160px 70px rgba(150, 170, 255, .22); }
+.clouds { inset: 0; }
+.clouds i { position: absolute; width: 300px; height: 74px; border-radius: 99px; background: radial-gradient(closest-side at 30% 60%, #fff, transparent), radial-gradient(closest-side at 55% 40%, #fff, transparent), radial-gradient(closest-side at 74% 66%, #fff, transparent); opacity: .85; filter: blur(3px); animation: drift 90s linear infinite; }
+.clouds i:nth-child(1) { top: 13%; animation-delay: -20s; } .clouds i:nth-child(2) { top: 29%; scale: .7; animation-duration: 130s; animation-delay: -90s; } .clouds i:nth-child(3) { top: 6%; scale: 1.25; animation-duration: 160s; animation-delay: -120s; }
+[data-hour=dusk] .clouds i { opacity: .34; background: radial-gradient(closest-side at 30% 60%, #ffc9a8, transparent), radial-gradient(closest-side at 55% 40%, #ffb3b0, transparent), radial-gradient(closest-side at 74% 66%, #ffd9b0, transparent); } [data-hour=night] .clouds i { opacity: .08; }
+@keyframes drift { from { transform: translateX(-340px); } to { transform: translateX(calc(100vw + 340px)); } }
+.skyline { left: 0; right: 0; bottom: calc(var(--street) * .24); height: calc(var(--street) * .19); background: linear-gradient(var(--far), var(--far-2)); opacity: .8; -webkit-mask: url(../images/street/skyline.svg) center bottom / auto 100% repeat-x; mask: url(../images/street/skyline.svg) center bottom / auto 100% repeat-x; translate: calc(var(--px, 0) * -8px) 0; }
+
+/* ---------- The name stands behind the roofs ---------- */
+.hero { --street: max(100vw, 900px, (100svh - 500px) * 2.1); }
+.hero h1 { z-index: 2; margin: 12px 0 10px; font-weight: 900; font-size: clamp(3.9rem, min(12vw, 21svh), 10.5rem); line-height: .9; letter-spacing: -.01em; color: var(--name); text-shadow: 0 0 1px var(--name-edge), 0 4px 0 var(--name-edge), 0 18px 40px rgba(10, 10, 40, .28); translate: 0 calc(var(--sy, 0) * .42px); }
+[data-hour=night] .hero h1 { text-shadow: 0 4px 0 var(--name-edge), 0 0 46px rgba(255, 170, 50, .55); }
+.hero :is(.open-pill, .sub, .actions) { z-index: 5; }
+.hero .sub { max-width: 600px; margin: 0 auto 20px; font-size: 1.12rem; line-height: 1.55; color: inherit; text-wrap: balance; }
+.hero .actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
+.hero .btn { min-height: 56px; padding: 13px 32px; font-size: 1.06rem; }
+.hero .btn.ghost { border: 1.5px solid currentColor; background: rgba(255, 255, 255, .22); color: var(--sky-ink); box-shadow: none; } .hero .btn.ghost:hover { background: rgba(255, 255, 255, .4); }
+[data-hour=dusk] .hero .btn.ghost, [data-hour=night] .hero .btn.ghost { background: rgba(10, 14, 50, .42); } :is([data-hour=dusk], [data-hour=night]) .hero .btn.ghost:hover { background: rgba(10, 14, 50, .66); }
+.open-pill { display: inline-flex; align-items: center; gap: 10px; padding: 8px 18px; border: 1px solid rgba(255, 255, 255, .5); border-radius: 99px; background: rgba(6, 24, 40, .74); color: #fff; font-weight: 600; }
+.open-pill .dot { flex: none; width: 11px; height: 11px; border-radius: 50%; background: #69e08a; box-shadow: 0 0 0 4px rgba(105, 224, 138, .25); }
+.open-pill.closed .dot { background: #ff8f7a; box-shadow: 0 0 0 4px rgba(255, 143, 122, .25); }
+
+/* ---------- The street ---------- */
+.street { position: absolute !important; z-index: 3; left: 50%; bottom: 0; width: var(--street); aspect-ratio: 5 / 3; margin-left: calc(var(--street) / -2); container-type: inline-size; pointer-events: none; translate: calc(var(--px, 0) * 10px + var(--pan, 0px)) 0; }
+.street > img { width: 100%; height: 100%; -webkit-user-select: none; user-select: none; }
+.shop { position: absolute; bottom: 14.5%; display: block; border-radius: 10px; pointer-events: auto; text-decoration: none; }
+.shop::before { content: ""; position: absolute; inset: -2px; border-radius: inherit; opacity: 0; background: radial-gradient(closest-side, rgba(255, 224, 140, .5), transparent); box-shadow: inset 0 0 0 3px rgba(255, 226, 140, .95), 0 0 34px rgba(255, 200, 90, .8); mix-blend-mode: normal; transition: opacity .2s; }
+.shop:is(:hover, :focus-visible)::before { opacity: 1; } .shop:focus-visible { outline: 0; box-shadow: none; }
+.shop span { position: absolute; left: 50%; bottom: calc(100% + 3px); padding: 3px 12px; border-radius: 8px; background: #fffaf0; color: #1d2b3a; font-weight: 600; font-size: clamp(.8rem, 1.02cqw, 1rem); line-height: 1.4; white-space: nowrap; box-shadow: 0 4px 14px rgba(10, 14, 40, .4); translate: -50% 0; transition: translate .2s, background .2s; }
+.shop:is(:hover, :focus-visible) span { background: var(--sign); translate: -50% -5px; }
+.shop.s-about { left: 19.4%; width: 10.4%; height: 21.6%; } .shop.s-menu { left: 30.1%; width: 10.6%; height: 21.6%; } .shop.s-home { left: 41%; width: 18%; height: 26.5%; } .shop.s-order { left: 59.3%; width: 10.6%; height: 21.6%; } .shop.s-visit { left: 70.2%; width: 10.4%; height: 21.6%; }
+.s-home span { display: none; }
+
+/* Steam from the big bowl and from the pot on the cart */
+.puff { position: absolute; width: 4cqw; height: 9cqw; margin-left: -2cqw; border-radius: 50%; background: radial-gradient(closest-side, rgba(255, 255, 255, .8), rgba(255, 255, 255, .22) 60%, transparent); opacity: 0; animation: puff 5s ease-out infinite; }
+.puff.a { left: 47.4%; bottom: 46%; } .puff.b { left: 49.6%; bottom: 47%; animation-delay: -1.7s; } .puff.c { left: 46.2%; bottom: 46.5%; animation-delay: -3.3s; }
+.puff.d { left: 38.9%; bottom: 22.6%; scale: .42; animation-delay: -1s; } .puff.e { left: 39.4%; bottom: 22.6%; scale: .36; animation-delay: -3s; }
+[data-hour=night] .puff { filter: brightness(.82); }
+@keyframes puff { 0% { opacity: 0; transform: translateY(24%) scale(.5, .4); } 25% { opacity: .8; } 100% { opacity: 0; transform: translate(12%, -62%) scale(1.7, 1.25); } }
+/* The lights breathe a little after dark */
+.lights { position: absolute; inset: 0; opacity: 0; pointer-events: none; mix-blend-mode: screen; background: radial-gradient(10% 6% at 50% 62.4%, rgba(255, 190, 80, .7), transparent), radial-gradient(5% 8% at 44.5% 74%, rgba(255, 70, 90, .5), transparent), radial-gradient(5% 8% at 55.4% 74%, rgba(255, 70, 90, .5), transparent), radial-gradient(4% 10% at 38.9% 74%, rgba(255, 180, 80, .5), transparent); }
+[data-hour=night] .lights { opacity: .8; animation: breathe 4.3s ease-in-out infinite; } [data-hour=dusk] .lights { opacity: .4; }
+@keyframes breathe { 0%, 100% { opacity: .55; } 38% { opacity: .85; } 41% { opacity: .5; } 44% { opacity: .9; } 70% { opacity: .75; } }
+
+/* Traffic. js/street.js sends the bikes. */
+.bike { position: absolute; left: 0; bottom: 5.3%; width: 10%; pointer-events: auto; cursor: pointer; animation: ride var(--t, 14s) linear both; }
+.bike img { width: 100%; animation: bump-road .34s ease-in-out infinite alternate; } .bike.big { width: 12%; }
+.bike.near { bottom: -.6%; width: 13%; animation-name: ride-right; z-index: 2; } .bike.near img { transform-origin: 50% 100%; }
+@keyframes ride { from { transform: translateX(100cqw); } to { transform: translateX(-14cqw); } }
+@keyframes ride-right { from { transform: translateX(-14cqw); } to { transform: translateX(100cqw); } }
+@keyframes bump-road { to { translate: 0 -1.2px; } }
+.says { position: absolute; z-index: 4; left: 26%; bottom: 82%; padding: 3px 12px; border-radius: 14px 14px 14px 3px; background: #fff; color: #1d2b3a; font: 800 1.05rem/1.4 var(--display); white-space: nowrap; animation: says 1.5s ease both; }
+@keyframes says { 0% { opacity: 0; scale: .4; } 14%, 78% { opacity: 1; scale: 1; } 100% { opacity: 0; translate: 0 -10px; } }
+.cat { position: absolute; left: 56.2%; bottom: 29.3%; width: 2.8%; height: 4%; pointer-events: auto; cursor: pointer; } .cat .says { left: 50%; bottom: 96%; }
+
+/* The clock: a press takes the street to another hour of the day */
+.hour-btn { position: absolute !important; z-index: 6; right: 20px; top: 22px; display: inline-flex; align-items: center; gap: 9px; min-height: 44px; padding: 6px 16px 6px 8px; border: 1px solid rgba(255, 255, 255, .5); border-radius: 99px; background: rgba(6, 24, 40, .74); color: #fff; font-weight: 600; font-size: .95rem; cursor: pointer; }
+.hour-btn:hover { background: rgba(6, 24, 40, .92); }
+.hour-btn i { flex: none; width: 28px; height: 28px; border-radius: 50%; background: #ffd34d; box-shadow: 0 0 0 4px rgba(255, 211, 77, .28); transition: background .3s, box-shadow .3s; }
+[data-hour=dusk] .hour-btn i { background: linear-gradient(#ffb46a 50%, #7a3a86 50%); } [data-hour=night] .hour-btn i { background: radial-gradient(circle at 68% 34%, #0d1a49 0 46%, transparent 48%), #f4eed6; box-shadow: 0 0 0 4px rgba(200, 212, 255, .2); }
+.swipe { display: none; }
+
+@media (max-width: 1270px) { .hero { min-height: max(calc(100svh - 72px), calc(33.5vw + 420px)); } }
+@media (max-width: 900px) { .hero { min-height: max(calc(100svh - 72px), 730px); } .hero .btn { min-height: 52px; } }
+@media (max-width: 640px) {
+  .hero { min-height: max(calc(100svh - 126px), 690px); padding: 14px 16px 0; }
+  .hero h1 { margin: 10px 0 8px; font-size: clamp(3.4rem, 18vw, 5rem); }
+  .hero .sub { font-size: 1rem; line-height: 1.5; margin-bottom: 14px; }
+  .hero .actions { gap: 8px; } .hero .actions .btn { flex: 1 1 auto; min-height: 50px; padding: 10px 14px; font-size: 1rem; }
+  .open-pill { padding: 6px 14px; font-size: .95rem; }
+  .hour-btn { right: 12px; top: 12px; width: 44px; height: 44px; padding: 0; justify-content: center; } .hour-btn span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .sun, [data-hour=night] .sun { width: 42px; height: 42px; left: 16px; top: 16px; } [data-hour=dusk] .sun { left: 12%; top: 50%; }
+  .shop span { font-size: .82rem; padding: 2px 9px; }
+}
+@media (max-width: 370px) { .hero .btn.ghost { display: none; } }
+@media (prefers-reduced-motion: reduce) { .puff, .bike { display: none; } }
+
+/* ---------- The shops at the top of the other pages ---------- */
+.scene { position: relative; height: clamp(150px, 20.5vw, 380px); overflow: hidden; background: var(--sky); }
+.scene img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 62%; }
+.scene::after { content: ""; position: absolute; inset: auto 0 0; height: 12px; background: repeating-linear-gradient(90deg, #c33a2c 0 64px, #efe7d5 64px 128px); box-shadow: 0 -2px 6px rgba(0, 0, 0, .25); }
+.scene + section { padding-top: 54px; }
+
+/* ---------- Striped awnings over the stalls ---------- */
+.awning { --n: 25; --a: #c3122e; --b: #fff4dc; position: relative; z-index: 2; display: block; height: 58px; margin: 0 -14px -14px; filter: drop-shadow(0 8px 8px rgba(7, 31, 27, .28)); pointer-events: none; }
+.awning::before { content: ""; position: absolute; inset: 0; border-radius: 10px 10px 0 0; background: linear-gradient(rgba(255, 255, 255, .28), rgba(0, 0, 0, 0) 30%, rgba(0, 0, 0, .16) 62%, rgba(0, 0, 0, .04) 63%), repeating-linear-gradient(90deg, var(--a) 0 calc(100% / var(--n)), var(--b) calc(100% / var(--n)) calc(200% / var(--n))); -webkit-mask: linear-gradient(#000 0 0) 0 0 / 100% 38px no-repeat, radial-gradient(50% 19px at 50% 37px, #000 97%, transparent) 0 0 / calc(100% / var(--n)) 58px repeat-x; mask: linear-gradient(#000 0 0) 0 0 / 100% 38px no-repeat, radial-gradient(50% 19px at 50% 37px, #000 97%, transparent) 0 0 / calc(100% / var(--n)) 58px repeat-x; }
+@media (max-width: 860px) { .awning { --n: 17 !important; } } @media (max-width: 640px) { .awning { --n: 11 !important; height: 46px; margin: 0 -6px -10px; } .awning::before { -webkit-mask: linear-gradient(#000 0 0) 0 0 / 100% 29px no-repeat, radial-gradient(50% 16px at 50% 28px, #000 97%, transparent) 0 0 / calc(100% / var(--n)) 46px repeat-x; mask: linear-gradient(#000 0 0) 0 0 / 100% 29px no-repeat, radial-gradient(50% 16px at 50% 28px, #000 97%, transparent) 0 0 / calc(100% / var(--n)) 46px repeat-x; } }
+
+/* ---------- The house number: a blue enamel plate, as on every door in Saigon ---------- */
+.house { display: inline-grid; justify-items: center; gap: 2px; padding: 14px 34px 12px; border-radius: 10px; background: radial-gradient(circle at 12px 50%, #dfe8f5 0 3px, transparent 4px), radial-gradient(circle at calc(100% - 12px) 50%, #dfe8f5 0 3px, transparent 4px), linear-gradient(160deg, #2a66c4, #174a9c 60%, #113c84); box-shadow: inset 0 0 0 3px #174a9c, inset 0 0 0 5.5px #f4f8ff, 0 10px 24px rgba(10, 40, 90, .35); color: #fff; text-align: center; text-decoration: none; }
+.house b { font: 800 3.4rem/.95 var(--display); letter-spacing: .02em; } .house span { font: 700 1.02rem/1.25 var(--display); }

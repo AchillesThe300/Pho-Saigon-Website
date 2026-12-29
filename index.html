@@ -16,9 +16,11 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Pho Saigon, Vietnamese restaurant in Lexington, Kentucky">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#14574c">
+<meta name="theme-color" content="#0c312b">
+<script src="js/hour.js?v=2"></script>
 <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="images/apple-touch-icon.png">
+<link rel="manifest" href="site.webmanifest">
 <link rel="preload" href="fonts/phudu-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/be-vietnam-pro-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <script type="application/ld+json">
@@ -42,11 +44,13 @@
   "hasMenu": "https://achillesthe300.github.io/Pho-Saigon-Website/menu.html"
 }
 </script>
-<link rel="stylesheet" href="css/site.css?v=1">
-<link rel="stylesheet" href="css/glass.css?v=1">
-<link rel="stylesheet" href="css/motion.css?v=1">
-<link rel="stylesheet" href="css/3d.css?v=1">
-<link rel="stylesheet" href="css/dish.css?v=1">
+<link rel="stylesheet" href="css/site.css?v=2">
+<link rel="stylesheet" href="css/glass.css?v=2">
+<link rel="stylesheet" href="css/motion.css?v=2">
+<link rel="stylesheet" href="css/3d.css?v=2">
+<link rel="stylesheet" href="css/dish.css?v=2">
+<link rel="stylesheet" href="css/street.css?v=2">
+<link rel="stylesheet" href="css/play.css?v=2">
 <script>document.documentElement.classList.add("entering"); setTimeout(function () { document.documentElement.classList.remove("entering"); }, 2000);</script>
 </head>
 <body data-page="home">
@@ -79,15 +83,9 @@
 </header>
 
 <main id="top">
-<div class="hero">
-  <span class="lantern l1" aria-hidden="true"></span>
-  <span class="lantern l2" aria-hidden="true"></span>
-  <span class="lantern l3" aria-hidden="true"></span>
-  <span class="lantern l4" aria-hidden="true"></span>
-  <span class="lantern l5" aria-hidden="true"></span>
-  <span class="lantern l6" aria-hidden="true"></span>
-  <div class="hero-bowl" aria-hidden="true"><img src="images/bowl.svg" width="114" height="107" alt=""></div>
-  <p class="kicker" data-i18n="kicker">Lexington, Kentucky</p>
+<div class="hero" id="welcome">
+  <i class="stars"></i><i class="sun"></i><div class="clouds" aria-hidden="true"><i></i><i></i><i></i></div><i class="skyline"></i>
+  <button class="hour-btn" id="hour" type="button"><i></i><span>Lexington, Kentucky</span></button>
   <div class="open-pill"><span class="dot"></span><span data-pill>Open every day except Thursday</span></div>
   <h1 lang="vi">Pho Saigon</h1>
   <p class="sub" data-i18n="hero_sub">Steaming bowls on New Circle Road. Phở, bánh mì, spring rolls, grill plates and boba, to eat in, carry out or have delivered.</p>
@@ -95,35 +93,32 @@
     <a class="btn" href="menu.html" data-i18n="hero_order">Order pickup or delivery</a>
     <a class="btn ghost" href="menu.html#menu" data-i18n="hero_menu">See the menu</a>
   </div>
-  <div class="tet" id="tet" role="group" data-i18n-label="tet_card" aria-label="Tết, the Vietnamese New Year">
-    <div>
-      <p class="tet-word" data-i18n="tet_card">Tết, the Vietnamese New Year</p>
-      <p class="tet-text"><span id="tet-days"></span> <span id="tet-until"></span></p>
-      <p class="tet-date" id="tet-date"></p>
-    </div>
-    <div class="lixi-box">
-      <button class="lixi-btn" id="lixi" type="button" data-i18n-label="lixi_label" aria-label="Open a lucky red envelope">
-        <span class="lixi-flat" lang="vi" aria-hidden="true">Tết</span>
-        <span class="lixi-label" data-i18n="lixi_tap">Tap to open</span>
-      </button>
-    </div>
-    <p class="wish" id="wish" aria-live="polite" hidden></p>
-  </div>
-</div>
-
-<div class="trust-row">
-  <div><span class="pic3d" data-film3d="bowl" aria-hidden="true"></span><strong data-i18n="trust_1_t">21 soups, $17.95 each</strong><span data-i18n="trust_1">Every bowl with a plate of fresh herbs</span></div>
-  <div><span class="pic3d" data-film3d="nonla" aria-hidden="true"></span><strong data-i18n="trust_2_t">Good food, no fuss</strong><span data-i18n="trust_2">That's been the deal since day one</span></div>
-  <div><span class="pic3d" data-film3d="box" aria-hidden="true"></span><strong data-i18n="trust_3_t">Eat in, take out, delivery</strong><span data-i18n="trust_3">Open every day except Thursday</span></div>
+  <nav class="street" data-i18n-label="street_label" aria-label="A street in Saigon. Each shop leads to a page.">
+    <img data-scene="street" width="2400" height="1440" sizes="max(100vw, 900px)" alt="" fetchpriority="high" draggable="false"><script>scene(document.currentScript.previousElementSibling)</script>
+    <i class="puff a"></i><i class="puff b"></i><i class="puff c"></i><i class="puff d"></i><i class="puff e"></i><i class="lights"></i>
+    <a class="shop s-about" href="about.html" draggable="false"><span data-i18n="shop_about">Our story</span></a>
+    <a class="shop s-menu" href="menu.html" draggable="false"><span data-i18n="shop_menu">Menu</span></a>
+    <a class="shop s-order" href="order.html" draggable="false"><span data-i18n="shop_order">Order</span></a>
+    <a class="shop s-visit" href="visit.html" draggable="false"><span data-i18n="shop_visit">Visit us</span></a>
+    <i class="cat"></i>
+  </nav>
 </div>
 
 <div class="ribbon" lang="vi" aria-hidden="true"><span>Phở</span><i></i><span>Bánh mì</span><i></i><span>Gỏi cuốn</span><i></i><span>Chả giò</span><i></i><span>Bún bò Huế</span><i></i><span>Bánh xèo</span><i></i><span>Bún thịt nướng</span><i></i><span>Bánh cuốn</span><i></i><span>Cơm sườn nướng</span><i></i><span>Cà phê sữa đá</span></div>
 
-<section class="alt" id="favorites">
+<div class="trust-row">
+  <div><span class="pic3d" data-film3d="bowl" aria-hidden="true"></span><strong data-i18n="trust_1_t">21 soups, $17.95 each</strong><span data-i18n="trust_1">Every bowl with a plate of fresh herbs</span></div>
+  <div><span class="pic3d" data-film3d="hat" aria-hidden="true"></span><strong data-i18n="trust_2_t">Good food, no fuss</strong><span data-i18n="trust_2">That's been the deal since day one</span></div>
+  <div><span class="pic3d" data-film3d="bag" aria-hidden="true"></span><strong data-i18n="trust_3_t">Eat in, take out, delivery</strong><span data-i18n="trust_3">Open every day except Thursday</span></div>
+</div>
+
+<section id="favorites">
   <div class="wrap">
     <h2 class="section-title" data-i18n="fav_t">Most ordered</h2>
     <p class="lead" data-i18n="fav_p">Four dishes guests order again and again. Add one now, or see everything we cook.</p>
     <div data-again-box></div>
+    <div class="stall">
+    <i class="awning" aria-hidden="true"></i>
     <div class="fav-grid">
       <div class="fav-card" data-soup>
         <span class="plate"><img src="images/dishes/pho-eye-round.webp" width="340" height="340" alt="" decoding="async"></span>
@@ -158,30 +153,60 @@
         <button class="btn fav-add" type="button" data-add="Crab Rangoon" data-i18n="add_cart">Add to cart</button>
       </div>
     </div>
+    </div>
     <p class="more"><a class="btn" href="menu.html" data-all-dishes>See all 105 dishes and drinks</a></p>
   </div>
 </section>
 
-<section class="kitchen" id="kitchen">
-  <div class="wrap">
-    <div class="kitchen-text">
-      <h2 class="section-title" data-i18n="bowl_t">Finish it your way</h2>
-      <p class="lead" data-i18n="bowl_p">Every bowl comes with a fresh plate of bean sprouts, lime, jalapeño, cilantro, onions and basil. Tap them in.</p>
-      <div class="herbs">
-        <button type="button" data-herb="basil" aria-pressed="false"><img src="images/3d/basil.webp" width="180" height="180" alt="" loading="lazy"><span data-i18n="g_basil">Basil</span></button>
-        <button type="button" data-herb="sprouts" aria-pressed="false"><img src="images/3d/sprouts.webp" width="180" height="180" alt="" loading="lazy"><span data-i18n="g_sprouts">Bean sprouts</span></button>
-        <button type="button" data-herb="lime" aria-pressed="false"><img src="images/3d/lime.webp" width="180" height="180" alt="" loading="lazy"><span data-i18n="g_lime">Lime</span></button>
-        <button type="button" data-herb="jalapeno" aria-pressed="false"><img src="images/3d/jalapeno.webp" width="180" height="180" alt="" loading="lazy"><span data-i18n="g_jalapeno">Jalapeño</span></button>
-        <button type="button" data-herb="cilantro" aria-pressed="false"><img src="images/3d/cilantro.webp" width="180" height="180" alt="" loading="lazy"><span data-i18n="g_cilantro">Cilantro</span></button>
-        <button type="button" data-herb="onion" aria-pressed="false"><img src="images/3d/onion.webp" width="180" height="180" alt="" loading="lazy"><span data-i18n="g_onion">Onions</span></button>
+<section class="story" id="kitchen">
+  <div class="story-long">
+    <div class="story-pin">
+      <div class="wrap">
+        <div class="steps">
+          <div class="step on"><h2 data-i18n="story_1_t">First, the noodles</h2><p data-i18n="story_1">Soft, flat rice noodles go into the bowl.</p></div>
+          <div class="step"><h2 data-i18n="story_2_t">Then the beef</h2><p data-i18n="story_2">Eye round steak, sliced thin and still rare.</p></div>
+          <div class="step"><h2 data-i18n="story_3_t">Hot broth over the top</h2><p data-i18n="story_3">It cooks the steak right there in the bowl.</p></div>
+          <div class="step">
+            <h2 data-i18n="bowl_t">Finish it your way</h2>
+            <p data-i18n="bowl_p">Every bowl comes with a fresh plate of bean sprouts, lime, jalapeño, cilantro, onions and basil. Tap them in.</p>
+            <div class="herbs">
+              <button type="button" data-herb="basil" aria-pressed="false"><img src="images/bowl/basil.webp" width="240" height="180" alt="" loading="lazy"><span data-i18n="g_basil">Basil</span></button>
+              <button type="button" data-herb="sprouts" aria-pressed="false"><img src="images/bowl/sprouts.webp" width="240" height="180" alt="" loading="lazy"><span data-i18n="g_sprouts">Bean sprouts</span></button>
+              <button type="button" data-herb="lime" aria-pressed="false"><img src="images/bowl/lime.webp" width="240" height="180" alt="" loading="lazy"><span data-i18n="g_lime">Lime</span></button>
+              <button type="button" data-herb="jalapeno" aria-pressed="false"><img src="images/bowl/jalapeno.webp" width="240" height="180" alt="" loading="lazy"><span data-i18n="g_jalapeno">Jalapeño</span></button>
+              <button type="button" data-herb="cilantro" aria-pressed="false"><img src="images/bowl/cilantro.webp" width="240" height="180" alt="" loading="lazy"><span data-i18n="g_cilantro">Cilantro</span></button>
+              <button type="button" data-herb="onion" aria-pressed="false"><img src="images/bowl/onion.webp" width="240" height="180" alt="" loading="lazy"><span data-i18n="g_onion">Onions</span></button>
+            </div>
+            <div class="bowl-foot">
+              <p class="bowl-said" id="bowl-said" role="status"></p>
+              <a class="btn" href="menu.html?tab=soups" data-i18n="bowl_order">Order a bowl</a>
+              <button class="hidden" type="button" id="bowl-reset" data-i18n="bowl_reset">Start over</button>
+            </div>
+          </div>
+        </div>
+        <div class="my-bowl" id="my-bowl" role="img" data-i18n-label="bowl_label" aria-label="Your bowl of phở"><canvas width="800" height="688"></canvas><img class="served" data-src="images/bowl/served.webp" width="1200" height="1032" alt=""><i class="steam"></i><i class="steam"></i><i class="steam"></i></div>
       </div>
-      <div class="bowl-foot">
-        <p class="bowl-said" id="bowl-said" role="status"></p>
-        <a class="btn" href="menu.html?tab=soups" data-i18n="bowl_order">Order a bowl</a>
-        <button class="hidden" type="button" id="bowl-reset" data-i18n="bowl_reset">Start over</button>
-      </div>
+      <button class="story-go" type="button" data-i18n="story_go">Skip to the herbs</button>
     </div>
-    <div class="my-bowl" id="my-bowl" role="img" data-i18n-label="bowl_label" aria-label="Your bowl of phở"><img src="images/3d/kitchen.webp" width="900" height="720" alt="" loading="lazy"><i class="steam"></i><i class="steam"></i><i class="steam"></i></div>
+  </div>
+</section>
+
+<section class="dice" id="dice">
+  <div class="wrap">
+    <div class="dice-text">
+      <h2 class="section-title" data-i18n="dice_t">Can't decide? Shake the bowl</h2>
+      <p class="lead" data-i18n="dice_p">Bầu cua is the dice game families play at Tết. Here it picks dinner, and each animal stands for something on the menu.</p>
+      <ul class="means"></ul>
+      <p class="dice-go"><button class="btn" id="dice-go" type="button" data-i18n="dice_go">Shake the bowl</button></p>
+    </div>
+    <div class="table">
+      <img class="dish" src="images/dice/plate.webp" width="1110" height="840" alt="" loading="lazy">
+      <img class="die" alt="" width="300" height="300"><img class="die" alt="" width="300" height="300"><img class="die" alt="" width="300" height="300">
+      <img class="lid" src="images/dice/lid.webp" width="1110" height="840" alt="" loading="lazy">
+      <button type="button" data-i18n-label="dice_go" aria-label="Shake the bowl" tabindex="-1"></button>
+    </div>
+    <p class="sr" id="dice-said" role="status"></p>
+    <div class="picks"></div>
   </div>
 </section>
 
@@ -201,7 +226,24 @@
   </div>
 </section>
 
-<section class="alt" id="come-by">
+<section class="tet-sec" id="tet">
+  <img class="branch mai" src="images/tet/mai.webp" width="780" height="478" alt="" loading="lazy">
+  <img class="branch dao" src="images/tet/dao.webp" width="1002" height="796" alt="" loading="lazy">
+  <div class="wrap tet">
+    <h2 class="tet-word" data-i18n="tet_card">Tết, the Vietnamese New Year</h2>
+    <p class="tet-text"><span id="tet-days"></span> <span id="tet-until"></span></p>
+    <p class="tet-date" id="tet-date"></p>
+    <div class="lixi-box">
+      <button class="lixi-btn" id="lixi" type="button" data-i18n-label="lixi_label" aria-label="Open a lucky red envelope">
+        <span class="lixi-flat" lang="vi" aria-hidden="true">Tết</span>
+        <span class="lixi-label" data-i18n="lixi_tap">Tap to open</span>
+      </button>
+    </div>
+    <p class="wish" id="wish" aria-live="polite" hidden></p>
+  </div>
+</section>
+
+<section id="come-by">
   <div class="wrap">
     <h2 class="section-title" data-i18n="come_t">Come see us</h2>
     <div class="info-grid trio">
@@ -213,7 +255,7 @@
         <a class="btn" href="visit.html" data-i18n="all_hours">See all hours</a>
       </div>
       <div class="card">
-        <span class="pic3d" data-film3d="pin" aria-hidden="true"></span>
+        <div class="plate-row"><a class="house" href="https://www.google.com/maps/dir/?api=1&amp;destination=Pho+Saigon%2C+1555+E+New+Circle+Rd+%23162%2C+Lexington%2C+KY+40509" target="_blank" rel="noopener" data-i18n-label="house_no" aria-label="The number on our door"><b>1555</b><span>E New Circle Rd</span></a></div>
         <h3 data-i18n="find_us">Find us</h3>
         <p class="big">1555 E New Circle Rd #162</p>
         <p>Lexington, KY 40509</p>
@@ -264,14 +306,17 @@
   <a href="https://phosaigon-ky.com/menu" target="_blank" rel="noopener" data-order id="bar-order">Order online</a>
 </nav>
 
-<script src="js/hours.js?v=1"></script>
-<script src="js/menu.js?v=1"></script>
-<script src="js/words.js?v=1"></script>
-<script src="js/site.js?v=1"></script>
-<script src="js/glass.js?v=1"></script>
-<script src="js/motion.js?v=1"></script>
-<script src="js/3d.js?v=1"></script>
-<script src="js/dish.js?v=1"></script>
-<script src="js/chat.js?v=1"></script>
+<script src="js/hours.js?v=2"></script>
+<script src="js/menu.js?v=2"></script>
+<script src="js/words.js?v=2"></script>
+<script src="js/site.js?v=2"></script>
+<script src="js/glass.js?v=2"></script>
+<script src="js/motion.js?v=2"></script>
+<script src="js/3d.js?v=2"></script>
+<script src="js/dish.js?v=2"></script>
+<script src="js/street.js?v=2"></script>
+<script src="js/bowl.js?v=2"></script>
+<script src="js/dice.js?v=2"></script>
+<script src="js/chat.js?v=2"></script>
 </body>
 </html>

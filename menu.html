@@ -16,9 +16,11 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Pho Saigon, Vietnamese restaurant in Lexington, Kentucky">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#14574c">
+<meta name="theme-color" content="#0c312b">
+<script src="js/hour.js?v=2"></script>
 <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="images/apple-touch-icon.png">
+<link rel="manifest" href="site.webmanifest">
 <link rel="preload" href="fonts/phudu-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/be-vietnam-pro-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <script type="application/ld+json">
@@ -42,11 +44,12 @@
   "hasMenu": "https://achillesthe300.github.io/Pho-Saigon-Website/menu.html"
 }
 </script>
-<link rel="stylesheet" href="css/site.css?v=1">
-<link rel="stylesheet" href="css/glass.css?v=1">
-<link rel="stylesheet" href="css/motion.css?v=1">
-<link rel="stylesheet" href="css/3d.css?v=1">
-<link rel="stylesheet" href="css/dish.css?v=1">
+<link rel="stylesheet" href="css/site.css?v=2">
+<link rel="stylesheet" href="css/glass.css?v=2">
+<link rel="stylesheet" href="css/motion.css?v=2">
+<link rel="stylesheet" href="css/3d.css?v=2">
+<link rel="stylesheet" href="css/dish.css?v=2">
+<link rel="stylesheet" href="css/street.css?v=2">
 </head>
 <body data-page="menu">
 <a class="skip" href="#top" data-i18n="skip">Skip to content</a>
@@ -78,11 +81,14 @@
 </header>
 
 <main id="top">
+<div class="scene"><img data-scene="menu" width="1900" height="528" alt="" fetchpriority="high"><script>scene(document.currentScript.previousElementSibling)</script></div>
 <section id="favorites">
   <div class="wrap">
     <h2 class="section-title" data-i18n="start_t">Start here</h2>
     <p class="lead" data-i18n="start_p">The dishes guests order most. Tap one to see it up close and add it to your cart.</p>
     <div data-again-box></div>
+    <div class="stall">
+    <i class="awning" aria-hidden="true"></i>
     <div class="fav-grid">
       <div class="fav-card" data-soup>
         <span class="plate"><img src="images/dishes/pho-eye-round.webp" width="340" height="340" alt="" decoding="async"></span>
@@ -117,6 +123,7 @@
         <button class="btn fav-add" type="button" data-add="Crab Rangoon" data-i18n="add_cart">Add to cart</button>
       </div>
     </div>
+    </div>
   </div>
 </section>
 
@@ -141,6 +148,7 @@
       </div>
       <p class="find-note" id="find-note" role="status"></p>
     </div>
+    <div class="menu-only" id="menu-only" role="group" data-i18n-label="only" aria-label="Show only"></div>
     <div class="menu-grid" id="menu-grid"></div>
     <noscript><p class="lead">The menu needs JavaScript. You can also see it at <a href="https://phosaigon-ky.com/menu">phosaigon-ky.com/menu</a> or call (859) 244-8989.</p></noscript>
     <p class="menu-foot" data-i18n="menu_foot">Prices are the ones on the restaurant's online menu, before tax. Eating raw or undercooked meat, poultry, seafood, shellfish or egg may increase your risk of foodborne illness. Please tell us about any allergies when you order.</p>
@@ -181,14 +189,14 @@
   <a href="https://phosaigon-ky.com/menu" target="_blank" rel="noopener" data-order id="bar-order">Order online</a>
 </nav>
 
-<script src="js/hours.js?v=1"></script>
-<script src="js/menu.js?v=1"></script>
-<script src="js/words.js?v=1"></script>
-<script src="js/site.js?v=1"></script>
-<script src="js/glass.js?v=1"></script>
-<script src="js/motion.js?v=1"></script>
-<script src="js/3d.js?v=1"></script>
-<script src="js/dish.js?v=1"></script>
-<script src="js/chat.js?v=1"></script>
+<script src="js/hours.js?v=2"></script>
+<script src="js/menu.js?v=2"></script>
+<script src="js/words.js?v=2"></script>
+<script src="js/site.js?v=2"></script>
+<script src="js/glass.js?v=2"></script>
+<script src="js/motion.js?v=2"></script>
+<script src="js/3d.js?v=2"></script>
+<script src="js/dish.js?v=2"></script>
+<script src="js/chat.js?v=2"></script>
 </body>
 </html>

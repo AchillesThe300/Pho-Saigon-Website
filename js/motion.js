@@ -1,4 +1,4 @@
-// Motion: fireworks, coin bursts, the welcome entrance and the scroll lantern. Styles are in css/motion.css.
+// Motion: fireworks, coin bursts, the name landing letter by letter and the bike that follows the scroll. Styles are in css/motion.css.
 (function () {
   if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   var root = document.documentElement, hero = document.querySelector('.hero'), phone = matchMedia('(max-width: 640px)').matches;
@@ -108,49 +108,43 @@
 
     root.classList.remove('entering');
 
-    // The bowl lands on the table and the lanterns drop in from above
-    if (Element.prototype.animate) {
-      var bowl = hero.querySelector('.hero-bowl');
-      if (bowl) bowl.animate([{ scale: 2.6, opacity: 0 }, { scale: .9, opacity: 1, offset: .7 }, { scale: 1, opacity: 1 }], { duration: 620, easing: 'cubic-bezier(.3,0,.3,1)' });
-      hero.querySelectorAll('.lantern').forEach(function (l, i) {
-        try { l.animate([{ transform: 'translateY(-420px)' }, { transform: 'translateY(26px)', offset: .7 }, { transform: 'translateY(-8px)', offset: .87 }, { transform: 'translateY(0)' }], { duration: 1300, delay: 120 + i * 130, easing: 'ease-out', fill: 'backwards', composite: 'add' }); } catch (_) { /* older browsers: the lanterns are simply there */ }
-      });
-    }
-
-    // Fireworks while the welcome is on screen. Tapping the green background sends one up.
+    // Fireworks over the roofs after dark, and all day long around Tết. A tap on the sky sends one up.
     var sky = stage('fireworks', hero), seen = true;
     if ('IntersectionObserver' in window) new IntersectionObserver(function (e) { seen = e[0].isIntersecting; }, { threshold: .25 }).observe(hero);
     var auto = function (side) {
       var s = sky.size(), x = side ? rnd(.72, .93) : rnd(.07, .28);
-      rocket(sky, s[0] * x, phone ? rnd(60, 230) : rnd(70, Math.min(240, s[1] * .32)));
+      rocket(sky, s[0] * x, phone ? rnd(70, 250) : rnd(80, Math.min(300, s[1] * .36)));
     };
     var turn = 0;
+    var dark = function () { return root.dataset.hour === 'night' || 'tet' in root.dataset; };
     var next = function () {
-      if (seen && !document.hidden && !root.classList.contains('lite') && !document.querySelector('.overlay.open')) auto(turn++ % 2);
+      if (dark() && seen && !document.hidden && !root.classList.contains('lite') && !document.querySelector('.overlay.open')) auto(turn++ % 2);
       setTimeout(next, rnd(3200, 5600));
     };
-    [1700, 2150, 2700].forEach(function (t) { setTimeout(function () { if (seen && !root.classList.contains('lite')) auto(turn++ % 2); }, t); });
+    [1700, 2150, 2700].forEach(function (t) { setTimeout(function () { if (dark() && seen && !root.classList.contains('lite')) auto(turn++ % 2); }, t); });
     setTimeout(next, 5200);
     hero.addEventListener('click', function (e) {
-      if (e.target.closest('a, button, .wish')) return;
+      if (root.dataset.hour === 'day' || e.target.closest('a, button, .bike, .cat')) return;
       var r = hero.getBoundingClientRect(); rocket(sky, e.clientX - r.left, e.clientY - r.top);
     });
 
-    // The days to Tết count up, once site.js has written them
-    document.addEventListener('DOMContentLoaded', function () {
-      var days = document.getElementById('tet-days'), goal = days ? Number(days.textContent) : 0, began = 0;
-      if (!goal) return;
-      days.style.display = 'inline-block'; days.style.minWidth = days.offsetWidth + 'px';
-      setTimeout(function () {
-        requestAnimationFrame(function roll(now) {
-          began = began || now;
-          var p = Math.min(1, (now - began) / 1300);
-          days.textContent = Math.round(goal * (1 - Math.pow(1 - p, 3)));
-          if (p < 1) requestAnimationFrame(roll);
-        });
-      }, 500);
-    });
   }
+
+  // ---------- The days to Tết count up when they come into view ----------
+  document.addEventListener('DOMContentLoaded', function () {
+    var days = document.getElementById('tet-days'), goal = days ? Number(days.textContent) : 0, began = 0;
+    if (!goal || !('IntersectionObserver' in window)) return;
+    new IntersectionObserver(function (e, o) {
+      if (!e[0].isIntersecting) return;
+      o.disconnect();
+      requestAnimationFrame(function roll(now) {
+        began = began || now;
+        var p = Math.min(1, (now - began) / 1300);
+        days.textContent = Math.round(goal * (1 - Math.pow(1 - p, 3)));
+        if (p < 1) requestAnimationFrame(roll);
+      });
+    }, { threshold: .5 }).observe(days);
+  });
 
   // ---------- Happy moments: the lucky envelope, and an order that is ready ----------
   var lixi = document.getElementById('lixi');
@@ -176,22 +170,19 @@
     lay(); addEventListener('resize', lay); if (document.fonts) document.fonts.ready.then(lay);
   }
 
-  // ---------- Scroll line, with a lantern that swings as it goes ----------
-  var head = document.querySelector('header.site');
-  if (head) {
+  // ---------- A bike delivers phở along the bottom of the window while you scroll ----------
+  {
     var line = document.createElement('div'); line.className = 'scroll-line'; line.setAttribute('aria-hidden', 'true');
-    line.innerHTML = '<i></i><b><svg viewBox="0 0 22 40"><path d="M11 0v8M8 32v6M11 32v8M14 32v6" stroke="#ffd873" stroke-width="1.6"/><rect x="6" y="7" width="10" height="3" rx="1" fill="#ffd873"/><ellipse cx="11" cy="20" rx="10" ry="11" fill="#ef5f9c"/><path d="M11 9v22M6 11c-3 6-3 12 0 18M16 11c3 6 3 12 0 18" stroke="#ffd873" stroke-width=".9" fill="none"/><rect x="6" y="30" width="10" height="3" rx="1" fill="#ffd873"/></svg></b>';
-    head.append(line);
-    var lamp = line.lastChild, noLamp = !!document.getElementById('menu-grid');   // on the menu it would sit on top of the search box
-    var angle = 0, push = 0, old = scrollY, busy = false;
+    line.innerHTML = '<i></i><b><img src="images/street/bike-right-day.webp" width="64" height="57" alt=""></b>';
+    document.body.append(line);
+    var rider = line.lastChild, old = scrollY, lean = 0, busy = false;
     var move = function () {
-      var room = root.scrollHeight - innerHeight, p = room > 0 ? Math.min(1, Math.max(0, scrollY / room)) : 0;
-      push += Math.max(-26, Math.min(26, (scrollY - old) * .5)) * .22; old = scrollY;
-      push += -angle * .09; push *= .9; angle += push;
+      var room = root.scrollHeight - innerHeight, p = room > 0 ? Math.min(1, Math.max(0, scrollY / room)) : 0, v = scrollY - old; old = scrollY;
+      lean += (Math.max(-16, Math.min(16, -v * .35)) - lean) * .2;   // a wheelie on the way down, brakes on the way up
       line.style.setProperty('--p', p.toFixed(4));
-      lamp.style.transform = 'translateX(' + (p * innerWidth).toFixed(1) + 'px) rotate(' + angle.toFixed(2) + 'deg)';
-      lamp.classList.toggle('on', !noLamp && p > .015 && p < .985 && room > 300);
-      if (Math.abs(angle) + Math.abs(push) > .08) requestAnimationFrame(move); else { angle = push = 0; busy = false; }
+      rider.style.transform = 'translateX(' + (p * (innerWidth - 40) - 18).toFixed(1) + 'px) rotate(' + lean.toFixed(2) + 'deg)';
+      rider.classList.toggle('on', p > .012 && room > 300);
+      if (Math.abs(lean) > .15) requestAnimationFrame(move); else busy = false;
     };
     addEventListener('scroll', function () { if (!busy) { busy = true; requestAnimationFrame(move); } }, { passive: true });
     move();

@@ -1,4 +1,4 @@
-/* 3D pictures: the bowl of phở, lanterns, coins, zodiac animals and more. Works together with js/3d.js.
+/* 3D pictures: turning food, the lucky envelope, zodiac animals and more. Works together with js/3d.js.
    To switch them off, remove both lines from each page. The flat versions come back by themselves. */
 
 /* Each picture is a strip of frames, side by side, seen through a window one frame wide.
@@ -17,16 +17,10 @@
 /* The flat version underneath steps aside once the 3D picture has loaded */
 .is3d { background: none !important; box-shadow: none !important; border-color: transparent !important; }
 .is3d:is(b, .zpic, .map-pin) { color: transparent !important; font-size: 0 !important; line-height: 0 !important; }
-.lantern.is3d::after { display: none; }
 .is3d > :not(.d3, .steam, .lixi-label) { visibility: hidden; position: absolute; }
 
-/* ---------- Welcome ---------- */
-.hero-bowl { --w: 100%; }
-.lantern > .d3 { --w: 100%; }
-.lixi-btn { --w: 230px; min-width: 200px; }
-.lixi-btn.is3d .d3 { margin: -34px 0 -8px; }
-.floats b .d3, .afloat .d3 { width: 100%; }
-.f-lantern.is3d .d3 { width: 128%; margin-left: -14%; }
+.lixi-btn { --w: 260px; min-width: 200px; }
+.lixi-btn.is3d .d3 { margin: -30px 0 -8px; }
 
 /* ---------- Steam ---------- */
 .steam { position: absolute; left: 50%; top: 14%; width: 34px; height: 82px; margin-left: -17px; pointer-events: none; background: radial-gradient(closest-side, rgba(255, 255, 255, .75), rgba(255, 255, 255, .25) 55%, rgba(255, 255, 255, 0)); opacity: 0; animation: steam3d 3.8s ease-in-out infinite; }
@@ -39,23 +33,23 @@
 /* ---------- Small pictures above a heading ----------
    --h is the height of the box, the same for every card in a row, so the headings line up. */
 .pic3d, .zodiac-item .zpic[data-has3d] { display: grid; place-items: end center; height: var(--h); margin: 0 auto 12px; }
-.pic3d .d3, .zpic .d3 { width: min(var(--w), calc(var(--h) * var(--ratio))); margin: 0; }
+.pic3d .d3, .zpic .d3 { width: min(var(--w), calc(var(--h) * var(--ratio))); max-width: 100%; margin: 0; }
 .pic3d, .zpic.is3d { background: radial-gradient(closest-side, rgba(7, 60, 50, .24), rgba(7, 60, 50, 0)) center calc(100% + 7px) / min(var(--w), 100px) 20px no-repeat !important; }
-.trust-row .pic3d { --w: 124px; --h: 86px; margin-bottom: 8px; }
-.pillar .pic3d, .cuisine .pic3d { --w: 168px; --h: 122px; }
-.how-grid .pic3d { --w: 140px; --h: 124px; margin-bottom: 16px; }
+.trust-row .pic3d { --w: 190px; --h: 132px; margin-bottom: 8px; }
+.pillar .pic3d, .cuisine .pic3d { --w: 230px; --h: 158px; }
+.how-grid .pic3d { --w: 190px; --h: 150px; margin-bottom: 16px; }
 .trio .pic3d { --w: 112px; --h: 104px; }
-.sec3d.pic3d { --w: 128px; --h: 88px; flex: none; margin: 0; }
-#thanks .pic3d, #cart-modal .pic3d { --w: 150px; --h: 150px; }
+.sec3d.pic3d { --w: 176px; --h: 122px; flex: none; margin: 0; }
+#thanks .pic3d, #cart-modal .pic3d { --w: 190px; --h: 180px; }
 .zodiac-item .zpic[data-has3d] { --w: 92px; --h: 88px; margin: 0 auto 8px; }
 .map-pin.is3d { --w: 50px; }
 @media (max-width: 640px) {
-  .trust-row .pic3d { --h: 66px; } .cuisine .pic3d { --h: 96px; } .sec3d.pic3d { --w: 104px; --h: 70px; }
+  .trust-row .pic3d { --h: 78px; } .cuisine .pic3d { --h: 110px; } .sec3d.pic3d { --w: 138px; --h: 92px; }
   .zodiac-item .zpic[data-has3d] { --w: 78px; --h: 74px; }
 }
 
 /* Adding a dish: the coin that flies to the cart spins */
-.coin3d .fly-dot { background: url("../images/3d/coinLoc.webp") 0 0 / 2400% 100% no-repeat; box-shadow: none; width: 38px; height: 38px; margin: -19px 0 0 -19px; }
+.coin3d .fly-dot { background: url("../images/3d/coin.webp") 0 0 / 2400% 100% no-repeat; box-shadow: none; width: 38px; height: 38px; margin: -19px 0 0 -19px; }
 @media (prefers-reduced-motion: no-preference) { .coin3d .fly-dot { animation: flyturn .45s steps(24, jump-none) infinite; } }
 @keyframes flyturn { from { background-position: 0 0; } to { background-position: 100% 0; } }
 .fly-dot { position: fixed; left: 0; top: 0; z-index: 310; pointer-events: none; }

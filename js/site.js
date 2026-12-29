@@ -87,11 +87,13 @@ document.body.insertAdjacentHTML("beforeend", `
     <button class="close" type="button" data-close data-i18n-label="close">&times;</button>
     <h2 id="cart-title" data-i18n="cart_t"></h2>
     <div id="cart-lines"></div>
-    <div class="pic3d" id="cart-pic" data-film3d="box" aria-hidden="true"></div>
+    <div class="pic3d" id="cart-pic" data-film3d="bag" aria-hidden="true"></div>
     <p id="cart-empty" data-i18n="cart_empty"></p>
     <div class="totals" id="cart-totals"></div>
     <div class="extras" id="cart-extras"></div>
     <button class="btn" id="go-checkout" type="button"></button>
+    <button class="share-cart" id="share-cart" type="button" data-i18n="share_cart"></button>
+    <p class="fine" id="share-said" role="status"></p>
   </div>
 </div>
 <div class="overlay" id="checkout-modal" role="dialog" aria-modal="true" aria-labelledby="checkout-title">
@@ -121,7 +123,7 @@ document.body.insertAdjacentHTML("beforeend", `
       <p class="fine" style="margin-top:12px" data-i18n="pay_note"></p>
     </form>
     <div id="thanks" class="hidden">
-      <div class="pic3d" data-film3d="box" aria-hidden="true"></div>
+      <div class="pic3d" data-film3d="bag" aria-hidden="true"></div>
       <p data-i18n="sum_p"></p>
       <div class="copy-row"><p class="fine" id="copy-status" role="status"></p><button class="btn quiet" type="button" id="copy-again" data-i18n="copy"></button></div>
       <textarea class="order-text" id="order-text" readonly data-i18n-label="sum_order"></textarea>
@@ -132,15 +134,21 @@ document.body.insertAdjacentHTML("beforeend", `
 
 // ================= Menu =================
 let TAB = "all";
+const ONLY = new Set(); // labels to show, such as "vegetarian"
+const FILTERS = ["popular", "vegetarian", "glutenfree", "spicy"];
+const hasTag = (d, tag) => (d.tags || []).includes(tag) || (tag === "spicy" && d.section.id === "spicy-soups") || (tag === "vegetarian" && /veggie broth/i.test(d.en));
 const photo = (d, size) => d.photo ? `<img src="images/dishes/${d.photo}.webp" width="${size}" height="${size}" alt="" loading="lazy" decoding="async">` : `<span class="no-photo" aria-hidden="true"></span>`;
 const tagsHTML = d => (d.tags || []).length ? `<span class="tags">${d.tags.map(t => `<span class="tag ${t}">${T(t === "popular" ? "popular" : "tag_" + t)}</span>`).join("")}</span>` : "";
 
+const AWNINGS = ["#c3122e", "#14675a", "#e39a10", "#1a5fae", "#d9487f", "#e0622a"];
 function renderMenu() {
   const grid = $("#menu-grid");
   if (!grid) return;
   $$(".menu-tabs button").forEach(b => { const on = b.dataset.tab === TAB; b.classList.toggle("active", on); b.setAttribute("aria-pressed", on); });
+  $("#menu-only").innerHTML = `<span>${T("only")}</span>` + FILTERS.map(t => `<button type="button" class="tag ${t}" data-only="${t}" aria-pressed="${ONLY.has(t)}">${T(t === "popular" ? "popular" : "tag_" + t)}</button>`).join("");
   grid.innerHTML = MENU.filter(s => TAB === "all" || s.tab === TAB).map(section => `
     <section class="menu-card" id="${section.id}" aria-labelledby="h-${section.id}">
+      <i class="awning" style="--a:${AWNINGS[MENU.indexOf(section) % AWNINGS.length]}" aria-hidden="true"></i>
       <div class="menu-head">
         <span class="sec3d" data-section="${section.id}" aria-hidden="true"></span>
         <div><h2 id="h-${section.id}">${section[LANG]}</h2>${section[otherLang()] === section[LANG] ? "" : `<span class="other" lang="${otherLang()}">${section[otherLang()]}</span>`}</div>
@@ -182,11 +190,12 @@ function search(text) {
 }
 
 function findDishes() {
-  const box = $("#menu-search"), hits = new Set(search(box.value).map(d => d.en)), typed = wanted(box.value).length;
+  const box = $("#menu-search"), typed = wanted(box.value).length, hits = new Set(search(box.value).filter(d => [...ONLY].every(t => hasTag(d, t))).map(d => d.en));
+  const shown = $$("#menu-grid .item").filter(i => hits.has(i.dataset.dish)).length;
   $$("#menu-grid .item").forEach(item => item.classList.toggle("hidden", !hits.has(item.dataset.dish)));
   $$("#menu-grid .menu-card").forEach(card => card.classList.toggle("hidden", !$(".item:not(.hidden)", card)));
   $("#find-clear").classList.toggle("hidden", !box.value);
-  $("#find-note").textContent = !typed ? "" : hits.size ? T("find_count", { n: hits.size }) : T("find_none", { q: box.value.trim() });
+  $("#find-note").textContent = !typed && !ONLY.size ? "" : shown ? T("find_count", { n: shown }) : typed ? T("find_none", { q: box.value.trim() }) : T("only_none");
 }
 // After choosing a category or searching, start at the top of the results
 function menuTop() {
@@ -201,6 +210,7 @@ function setTab(tab) {
 }
 // Goes to a dish on the menu and lights it up for a moment
 function showDish(name) {
+  ONLY.clear();
   setTab("all");
   $$("#menu-grid .menu-card").forEach(c => c.classList.add("lit", "settled"));
   const item = $$("#menu-grid .item").find(i => i.dataset.dish === name);
@@ -267,6 +277,8 @@ function renderCart() {
   $$("#cart-empty, #cart-pic").forEach(el => el.classList.toggle("hidden", !!n));
   $("#cart-totals").innerHTML = n ? totalsHTML() : "";
   $("#go-checkout").textContent = T(n ? "checkout" : "hero_menu");
+  $("#share-cart").classList.toggle("hidden", !n);
+  $("#share-said").textContent = "";
   const offer = n ? EXTRAS.filter(name => !inCart(name)).slice(0, 3).map(dishBy) : [];
   $("#cart-extras").innerHTML = againHTML() + (offer.length ? `<strong>${T("extras_t")}</strong><div>${offer.map(d =>
     `<button type="button" data-extra="${esc(d.en)}" aria-label="${esc(T("add_label", { n: dishName(d) }))}">+ ${esc(dishName(d))} <b>${money(d.price)}</b></button>`).join("")}</div>` : "");
@@ -296,6 +308,12 @@ document.addEventListener("click", e => {
   if (at("#cart-open")) openModal("cart-modal");
   if (at("[data-add]")) addItem(at("[data-add]").dataset.add);
   if (at("#menu-grid .add-btn")) addItem(at(".item").dataset.dish);
+  if (at("[data-only]")) {
+    const tag = at("[data-only]").dataset.only;
+    if (!ONLY.delete(tag)) ONLY.add(tag);
+    renderMenu(); renderCart(); menuTop();
+    $(`[data-only=${tag}]`).focus({ preventScroll: true });
+  }
   if (at(".menu-tabs button")) { setTab(at(".menu-tabs button").dataset.tab); menuTop(); }
   // With dishes in the cart, "Order online" leads to them first, so they are not left behind
   if (at("[data-order]") && CART.length) { e.preventDefault(); openModal("cart-modal"); }
@@ -304,6 +322,25 @@ $("#go-checkout").addEventListener("click", () => {
   if (CART.length) return startCheckout();
   if ($("#menu-grid")) { OPENER = null; closeModal(); $("#menu").scrollIntoView(); } else location.href = "menu.html";
 });
+
+// A link that puts the same dishes in a friend's cart. It holds only dishes and how many, nothing about the guest.
+$("#share-cart").addEventListener("click", async () => {
+  const url = new URL("menu.html", location.href);
+  url.searchParams.set("cart", CART.map(c => `${c.qty}x${c.name}`).join("|"));
+  if (navigator.share && matchMedia("(pointer: coarse)").matches) { try { await navigator.share({ title: "Pho Saigon", text: T("share_text"), url: url.href }); return; } catch (err) { if (err.name === "AbortError") return; } }
+  try { await navigator.clipboard.writeText(url.href); $("#share-said").textContent = T("share_done"); } catch (_) { $("#share-said").textContent = url.href; }
+});
+(function () {
+  const sent = new URLSearchParams(location.search).get("cart");
+  if (!sent) return;
+  sent.split("|").slice(0, 40).forEach(part => {
+    const [, qty, name] = /^(\d{1,2})x(.+)$/.exec(part) || [];
+    if (name && dishBy(name) && Number(qty) > inCart(name)) { CART = CART.filter(c => c.name !== name); CART.push({ name, qty: Number(qty) }); }
+  });
+  save("ps_cart");
+  history.replaceState(null, "", location.pathname); // so that reloading the page does not add them again
+  addEventListener("load", () => setTimeout(openModal, 500, "cart-modal"));
+})();
 
 // ================= Checkout =================
 // This page takes no payment. It writes the order up, and the guest places it on the ordering page or by phone.
@@ -556,6 +593,25 @@ const animalOf = year => ANIMALS[(year - 4) % 12];
     row[row.length - 1].after(more);
     details();
   });
+  document.addEventListener("langchange", render);
+})();
+
+// ================= Hear it in Vietnamese =================
+// The device reads the words out. Buttons for it only appear when the device has a Vietnamese voice.
+const VOICE = { now: null, say(text) { if (!this.now) return; speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(text); u.voice = this.now; u.lang = this.now.lang; u.rate = .85; speechSynthesis.speak(u); } };
+if ("speechSynthesis" in window) {
+  const look = () => { VOICE.now = speechSynthesis.getVoices().find(v => /^vi\b/i.test(v.lang)) || null; document.documentElement.classList.toggle("can-speak", !!VOICE.now); };
+  look();
+  speechSynthesis.addEventListener?.("voiceschanged", look);
+}
+const SPEAKER = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z"/><path d="M15 9c1.4 1.7 1.4 4.3 0 6M17.5 6.5c3 3.200 3 7.800 0 11" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>';
+document.addEventListener("click", e => { const b = e.target.closest("[data-say]"); if (b) VOICE.say(b.dataset.say); });
+(function () {
+  const list = $("#phrases");
+  if (!list) return;
+  const render = () => {
+    list.innerHTML = PHRASES.map(([vi, sound, en, es, fr]) => `<li><strong lang="vi">${vi}</strong>${LANG === "vi" ? "" : `<span>${esc({ en, es, fr }[LANG])}</span>`}${LANG === "en" ? `<em>${esc(sound)}</em>` : ""}<button class="hear" type="button" data-say="${esc(vi)}" aria-label="${esc(T("hear"))}: ${esc(vi)}">${SPEAKER}</button></li>`).join("");
+  };
   document.addEventListener("langchange", render);
 })();
 

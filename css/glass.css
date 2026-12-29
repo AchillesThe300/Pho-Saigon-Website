@@ -1,4 +1,4 @@
-/* Glass look: see-through cards with lanterns, coins and lucky envelopes drifting behind them.
+/* Glass look: bright see-through cards over a floor of old Saigon tiles.
    Works together with js/glass.js. To switch it off, remove both lines from the head and foot of each page. */
 
 :root {
@@ -37,33 +37,6 @@ header.site { background: linear-gradient(180deg, rgba(20, 87, 76, .95), rgba(12
 .btn { box-shadow: inset 0 2px 0 rgba(255, 255, 255, .6), inset 0 -8px 14px -8px rgba(150, 90, 0, .4), 0 8px 20px rgba(160, 110, 0, .24); }
 .btn.ghost { background: rgba(255, 255, 255, .13); border: 1px solid rgba(255, 255, 255, .75); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .6), 0 10px 26px rgba(7, 31, 27, .25); }
 .btn.ghost:hover { background: rgba(255, 255, 255, .24); }
-.hero .open-pill { background: linear-gradient(180deg, rgba(7, 31, 27, .16), rgba(7, 31, 27, .42)); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .5), 0 8px 22px rgba(7, 31, 27, .25); }
-.hero .tet {
-  --mx: 50%; --my: -30%;
-  background: radial-gradient(420px circle at var(--mx) var(--my), rgba(255, 226, 140, .2), transparent 70%), linear-gradient(150deg, rgba(7, 31, 27, .5), rgba(7, 31, 27, .68));
-  -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .55), 0 26px 60px rgba(7, 31, 27, .4);
-  transition: transform .4s cubic-bezier(.2, .7, .2, 1);
-}
-
-/* ---------- Things that float behind the glass (added by glass.js) ---------- */
-.bed { position: relative; width: 100%; }
-.bed > :not(.floats) { position: relative; z-index: 1; }
-.floats { position: absolute; inset: -14px -34px; z-index: 0; pointer-events: none; }
-.floats b, .hero > .afloat { position: absolute; display: grid; place-items: center; animation: roam var(--t, 20s) ease-in-out infinite alternate; animation-delay: var(--d, 0s); animation-play-state: paused; }
-.floats b { filter: blur(6px); }
-.floats b em { animation: none; }
-.floats.live b, .hero > .afloat { animation-play-state: running; }
-.hero > .afloat { z-index: 0; }
-@keyframes roam {
-  0% { transform: translate(0, 0) rotate(-14deg); }
-  35% { transform: translate(calc(var(--x) * .7), calc(var(--y) * -.6)) rotate(10deg); }
-  70% { transform: translate(calc(var(--x) * -.35), var(--y)) rotate(-6deg); }
-  100% { transform: translate(var(--x), calc(var(--y) * .3)) rotate(16deg); }
-}
-.f-lantern { width: 70px; height: 86px; border-radius: 50% / 44%; background: radial-gradient(circle at 36% 30%, #fff8, transparent 46%), var(--silk); }
-.f-coin { width: 74px; height: 74px; border-radius: 50%; font: 800 1.2rem/1 var(--display); color: #8f0722; background: radial-gradient(circle at 30% 30%, #fff3c4, var(--sign) 55%, #c98a10); }
-.f-envelope { width: 58px; height: 82px; border-radius: 8px; background: linear-gradient(160deg, #e2363a, #a00f27 75%); box-shadow: inset 0 0 0 2px var(--sign); }
 
 /* ---------- Motion ---------- */
 /* Cards wait until they are on screen, then rise */
@@ -74,17 +47,15 @@ header.site { background: linear-gradient(180deg, rgba(20, 87, 76, .95), rgba(12
 @media (hover: hover) {
   :is(.cuisine, .pillar, .zodiac-item, .fav-card, .how-grid > div, .trust-row > div):hover { transform: perspective(900px) translateY(-6px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)); box-shadow: var(--rim), var(--lift-more); }
   :is(.card, .map-link, .way):hover { transform: translateY(-3px); box-shadow: var(--rim), var(--lift-more); }
-  .hero .tet:hover { transform: perspective(1200px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)); }
 }
 
 /* Slow devices: glass.js measures how smoothly the page draws and adds .lite when it struggles */
 .lite * { -webkit-backdrop-filter: none !important; backdrop-filter: none !important; }
-.lite .floats b { animation-play-state: paused; }
 .lite .edge { display: none; }
 
 /* ---------- Choices people make on their device ---------- */
 @media (prefers-reduced-transparency: reduce), (prefers-contrast: more) {
   :is(.menu-card, .card, .cuisine, .pillar, .zodiac-item:not(.current), .fav-card, .way, .map-link, .faq details, .trust-row > div, .how-grid > div, .menu-tools) { background: #fff; }
-  header.site { background: var(--awning); } .floats, .aurora, .afloat { display: none; }
+  header.site { background: var(--awning); } .aurora { display: none; }
 }
-@media (prefers-reduced-motion: reduce) { :is(.tet, .cuisine, .pillar, .zodiac-item, .fav-card, .how-grid > div, .trust-row > div, .card, .map-link, .way):hover { transform: none; } }
+@media (prefers-reduced-motion: reduce) { :is(.cuisine, .pillar, .zodiac-item, .fav-card, .how-grid > div, .trust-row > div, .card, .map-link, .way):hover { transform: none; } }

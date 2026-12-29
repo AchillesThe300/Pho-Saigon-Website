@@ -1,21 +1,26 @@
 <div align="center">
 
-<a href="https://achillesthe300.github.io/Pho-Saigon-Website/"><img src="images/readme/banner.webp" alt="Pho Saigon. Good food, no fuss." width="100%"></a>
+<a href="https://achillesthe300.github.io/Pho-Saigon-Website/"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/AchillesThe300/Pho-Saigon-Website/main/images/readme/street-night.webp"><img src="images/readme/street-day.webp" alt="A street in Saigon. Between tall houses with balconies stands Pho Saigon, with a green awning and a giant bowl of phở steaming on its roof. People eat on small plastic stools, and motorbikes ride by, one of them delivering phở." width="100%"></picture></a>
 
 A website for **Pho Saigon**, a Vietnamese restaurant in Lexington, Kentucky.<br>
-Browse the menu, build an order, and find the restaurant, in four languages.
+Walk down the street, finish a bowl of phở, shake the dice for dinner, and order in four languages.
 
 <a href="https://achillesthe300.github.io/Pho-Saigon-Website/"><img src="images/readme/btn-visit.webp" alt="Visit the website" height="50"></a> <a href="https://achillesthe300.github.io/Pho-Saigon-Website/menu.html"><img src="images/readme/btn-menu.webp" alt="See the menu" height="50"></a>
 
-![No build step](https://img.shields.io/badge/build%20step-none-14574c)
-![Languages: English, Tiếng Việt, Español, Français](https://img.shields.io/badge/languages-English%2C%20Ti%E1%BA%BFng%20Vi%E1%BB%87t%2C%20Espa%C3%B1ol%2C%20Fran%C3%A7ais-14574c)
-[![License: PolyForm Noncommercial](https://img.shields.io/badge/license-PolyForm%20Noncommercial-14574c)](LICENSE)
+[![Check the website](https://github.com/AchillesThe300/Pho-Saigon-Website/actions/workflows/check.yml/badge.svg)](https://github.com/AchillesThe300/Pho-Saigon-Website/actions/workflows/check.yml)
+![No build step](https://img.shields.io/badge/build%20step-none-174a9c)
+![No dependencies](https://img.shields.io/badge/dependencies-none-174a9c)
+[![License: PolyForm Noncommercial](https://img.shields.io/badge/license-PolyForm%20Noncommercial-174a9c)](LICENSE)
 
-[Pick a dish](#dishes) &nbsp;|&nbsp; [Features](#features) &nbsp;|&nbsp; [Ordering](#ordering) &nbsp;|&nbsp; [Tết](#tet) &nbsp;|&nbsp; [Come see us](#visit) &nbsp;|&nbsp; [Change something](#change) &nbsp;|&nbsp; [For developers](#developers)
+[Pick a dish](#dishes) &nbsp;|&nbsp; [Features](#features) &nbsp;|&nbsp; [Ordering](#ordering) &nbsp;|&nbsp; [Tết](#tet) &nbsp;|&nbsp; [Come see us](#visit) &nbsp;|&nbsp; [Change something](#change) &nbsp;|&nbsp; [How it was made](#made) &nbsp;|&nbsp; [For developers](#developers)
 
 <br>
 
-<a href="https://achillesthe300.github.io/Pho-Saigon-Website/"><img src="images/readme/demo.webp" alt="A tour: a welcome with Hội An lanterns and fireworks, a lucky red envelope that opens for Tết, herbs dropped into a bowl of phở, a dish added to the cart, the menu in Vietnamese, and the zodiac with its Cat" width="846"></a>
+<a href="https://achillesthe300.github.io/Pho-Saigon-Website/about.html"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/AchillesThe300/Pho-Saigon-Website/main/images/readme/door-about-night.webp"><img src="images/readme/door-about-day.webp" alt="Chuyện quán, our story. Opens the About page." width="17.5%"></picture></a><a href="https://achillesthe300.github.io/Pho-Saigon-Website/menu.html"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/AchillesThe300/Pho-Saigon-Website/main/images/readme/door-menu-night.webp"><img src="images/readme/door-menu-day.webp" alt="Thực đơn, the menu, behind a phở cart. Opens the menu." width="17.65%"></picture></a><a href="https://achillesthe300.github.io/Pho-Saigon-Website/"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/AchillesThe300/Pho-Saigon-Website/main/images/readme/door-home-night.webp"><img src="images/readme/door-home-day.webp" alt="Pho Saigon, with neon in the window and a cat on the awning. Opens the home page." width="29.65%"></picture></a><a href="https://achillesthe300.github.io/Pho-Saigon-Website/order.html"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/AchillesThe300/Pho-Saigon-Website/main/images/readme/door-order-night.webp"><img src="images/readme/door-order-day.webp" alt="Đặt món, order. Opens how to order." width="17.65%"></picture></a><a href="https://achillesthe300.github.io/Pho-Saigon-Website/visit.html"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/AchillesThe300/Pho-Saigon-Website/main/images/readme/door-visit-night.webp"><img src="images/readme/door-visit-day.webp" alt="Ghé quán, visit. Opens hours, map and contact." width="17.5%"></picture></a>
+
+Every shop is a door. Press one to go in.
+
+<sub>The street follows your GitHub: day in light mode, night in dark mode.</sub>
 
 </div>
 
@@ -23,7 +28,7 @@ Browse the menu, build an order, and find the restaurant, in four languages.
 
 <a name="dishes"></a>
 
-<h2 align="center"><img src="images/readme/sign-dishes.webp" alt="Pick a dish" width="560"></h2>
+<h2 align="center"><img src="images/readme/sign-dishes.webp" alt="Pick a dish" height="66"></h2>
 
 <div align="center">
 
@@ -38,7 +43,7 @@ Press a dish to open it on the menu and add it to a cart.
 <a href="https://achillesthe300.github.io/Pho-Saigon-Website/menu.html?dish=Bubble%20Milk%20Tea"><img src="images/readme/dish-tra-sua.webp" alt="Trà sữa trân châu, Bubble Milk Tea" width="196"></a>
 <a href="https://achillesthe300.github.io/Pho-Saigon-Website/menu.html?dish=Vietnamese%20Iced%20Coffee%20with%20Condensed%20Milk"><img src="images/readme/dish-ca-phe.webp" alt="Cà phê sữa đá, Vietnamese Iced Coffee" width="196"></a>
 
-All 105 dishes and drinks open like this. The + buttons on the menu add one right away.
+All 105 dishes and drinks open like this.
 
 </div>
 
@@ -46,29 +51,30 @@ All 105 dishes and drinks open like this. The + buttons on the menu add one righ
 
 <a name="features"></a>
 
-<h2 align="center"><img src="images/readme/sign-features.webp" alt="What guests can do" width="560"></h2>
-
-| | |
-|:---|:---|
-| **Search the whole menu** | In any of the four languages, with or without accents: `bun thit nuong` finds bún thịt nướng |
-| **Order like a regular** | Every dish shows its Vietnamese name beside the English one |
-| **Finish a bowl their way** | Drop basil, bean sprouts, lime, jalapeño, cilantro and onions into a bowl of phở on the home page |
-| **See if it is open right now** | A live sign in Lexington time, with hours, a map and directions |
-| **Keep a cart** | It waits for 12 hours, offers small extras, and every addition can be undone |
-| **Order the same again** | The dishes of the last order come back with one tap |
-| **Ask a quick question** | Hours, prices, vegetarian dishes, delivery. The answers come from the menu itself and nothing typed is sent anywhere |
+<h2 align="center"><img src="images/readme/sign-features.webp" alt="What guests can do" height="66"></h2>
 
 <div align="center">
 
-<br>
+<a href="https://achillesthe300.github.io/Pho-Saigon-Website/#kitchen"><img src="images/readme/bowl.webp" alt="A bowl of phở fills up: rice noodles, thin slices of beef, hot broth. Then bean sprouts, basil, jalapeño, onions, cilantro and lime drop in one by one." width="846"></a>
 
-<img src="images/readme/phones.webp" alt="Three phones: the home page with a steaming bowl and lanterns, the phở section of the menu, and the Vietnamese zodiac" width="820">
+<br><br>
+
+<img src="images/readme/f-hour.webp" alt="The street keeps time. Day, dusk or night, as it is in Lexington right now." width="416">
+<img src="images/readme/f-bowl.webp" alt="Finish a bowl your way. It fills up as you scroll. Then the herbs are up to you." width="416">
+<img src="images/readme/f-dice.webp" alt="Shake for dinner. Bầu cua, the dice game of Tết, picks three dishes." width="416">
+<img src="images/readme/f-search.webp" alt="Search any language, with or without accents, and by label." width="416">
+<img src="images/readme/f-say.webp" alt="Say it like a regular. Every dish has its Vietnamese name. Phones with a Vietnamese voice read it out." width="416">
+<img src="images/readme/f-cart.webp" alt="A cart that helps. It waits 12 hours, can be undone, and can be sent to a friend." width="416">
+
+<br><br>
+
+<img src="images/readme/phones.webp" alt="Three phones: the street at night, a finished bowl of phở, and three dice on a red plate" width="820">
 
 <br>
 
 Everything is written in English, Vietnamese, Spanish and French.
 
-<img src="images/readme/languages.webp" alt="The most ordered dishes in English, Vietnamese, Spanish and French" width="820">
+<img src="images/readme/languages.webp" alt="The home page in English by day, in Vietnamese at dusk, in Spanish at night with fireworks, and in French" width="846">
 
 </div>
 
@@ -76,11 +82,11 @@ Everything is written in English, Vietnamese, Spanish and French.
 
 <a name="ordering"></a>
 
-<h2 align="center"><img src="images/readme/sign-order.webp" alt="From menu to table" width="560"></h2>
+<h2 align="center"><img src="images/readme/sign-order.webp" alt="From menu to table" height="66"></h2>
 
 <div align="center">
 
-<img src="images/readme/ordering.webp" alt="Three phones: a dish with its price and quantity, a cart with small extras, and a checkout with pickup, delivery and a time" width="820">
+<img src="images/readme/ordering.webp" alt="Three phones: the phở section of the menu, a cart with small extras, and a checkout with pickup, delivery and a time" width="820">
 
 </div>
 
@@ -95,15 +101,20 @@ Everything is written in English, Vietnamese, Spanish and French.
 
 <a name="tet"></a>
 
-<h2 align="center"><img src="images/readme/sign-tet.webp" alt="Tết and the zodiac" width="560"></h2>
+<h2 align="center"><img src="images/readme/sign-tet.webp" alt="Tết and the zodiac" height="66"></h2>
 
 <div align="center">
+
+<a href="https://achillesthe300.github.io/Pho-Saigon-Website/#tet"><img src="images/readme/tet.webp" alt="The days until Tết under branches of yellow mai and pink đào, and an open lucky envelope with a wish" width="846"></a>
+
+The home page counts the days to Tết, and the red envelope holds a wish.<br>
+Three weeks before Tết the whole street dresses up. [Have a look now](https://achillesthe300.github.io/Pho-Saigon-Website/?tet=1).
+
+<br>
 
 <img src="images/readme/zodiac.webp" alt="The twelve animals of the Vietnamese zodiac: Rat, Buffalo, Tiger, Cat, Dragon, Snake, Horse, Goat, Monkey, Rooster, Dog and Pig" width="820">
 
 The Vietnamese zodiac has a Cat where others have a Rabbit, and a Water Buffalo in place of the Ox.
-
-The home page counts the days to Tết and has a lucky red envelope to open, with a wish inside.
 
 </div>
 
@@ -111,7 +122,7 @@ The home page counts the days to Tết and has a lucky red envelope to open, wit
 
 <a name="visit"></a>
 
-<h2 align="center"><img src="images/readme/sign-visit.webp" alt="Come see us" width="560"></h2>
+<h2 align="center"><img src="images/readme/sign-visit.webp" alt="Come see us" height="66"></h2>
 
 <div align="center">
 
@@ -128,7 +139,7 @@ The home page counts the days to Tết and has a lucky red envelope to open, wit
 
 <a name="change"></a>
 
-<h2 align="center"><img src="images/readme/sign-change.webp" alt="Change something" width="560"></h2>
+<h2 align="center"><img src="images/readme/sign-change.webp" alt="Change something" height="66"></h2>
 
 Everything can be edited right here on GitHub, with nothing to install. Sign in, press a button, make the change, and click **Commit changes**. It is live in about a minute, though some visitors may see the old version for up to 10 minutes.
 
@@ -137,6 +148,8 @@ Everything can be edited right here on GitHub, with nothing to install. Sign in,
 <a href="https://github.com/AchillesThe300/Pho-Saigon-Website/edit/main/js/hours.js"><img src="images/readme/btn-hours.webp" alt="Edit the hours" height="50"></a> <a href="https://github.com/AchillesThe300/Pho-Saigon-Website/edit/main/js/menu.js"><img src="images/readme/btn-prices.webp" alt="Edit dishes and prices" height="50"></a>
 
 </div>
+
+After every change GitHub checks the hours, the prices, the wording and all links. If something is off, the badge at the top turns red and its page says in plain words what to fix, such as *the price of "Crab Rangoon" should be a number*.
 
 ### Opening hours
 
@@ -151,7 +164,7 @@ The hours table, the open sign, the checkout, the quick answers and Google all f
 
 ### Dishes and prices
 
-Press <kbd>Ctrl</kbd>+<kbd>F</kbd> (<kbd>⌘</kbd>+<kbd>F</kbd> on a Mac), search for the dish, and change the number after `price`. The cart, the favorites and the quick answers use the same number.
+Press <kbd>Ctrl</kbd>+<kbd>F</kbd> (<kbd>⌘</kbd>+<kbd>F</kbd> on a Mac), search for the dish, and change the number after `price`. The cart, the favorites, the dice and the quick answers use the same number.
 
 <details>
 <summary><b>Everything else you can change</b></summary>
@@ -164,12 +177,14 @@ Press <kbd>Ctrl</kbd>+<kbd>F</kbd> (<kbd>⌘</kbd>+<kbd>F</kbd> on a Mac), searc
 | **Dish photos** | A round photo in [`images/dishes/`](images/dishes), named in `photo` in [`js/menu.js`](js/menu.js). A dish without a photo shows the logo |
 | **Gallery photos** | [`images/photos/`](images/photos), used in [`visit.html`](visit.html) |
 | **Favorites on the home page and the menu** | The four cards in [`index.html`](index.html) and [`menu.html`](menu.html) |
+| **Which dishes each die stands for** | `ANIMAL_DISHES` in [`js/dice.js`](js/dice.js) |
+| **Vietnamese phrases on the About page** | `PHRASES` in [`js/words.js`](js/words.js) |
 | **Extras offered in the cart** | `EXTRAS` in [`js/site.js`](js/site.js) |
 | **Ordering page and phone number** | The first lines of [`js/site.js`](js/site.js), and the links in each page |
-| **Main colors** | The first lines of [`css/site.css`](css/site.css) |
+| **Main colors** | The first lines of [`css/site.css`](css/site.css). The colors of the sky are in [`css/street.css`](css/street.css) |
 | **Wishes in the red envelope** | `WISHES` in [`js/words.js`](js/words.js) |
 | **Link to one dish** | `menu.html?dish=Crab%20Rangoon` opens that dish. Handy for posts and messages |
-| **Glass, fireworks and 3D** | To switch one off, remove its two lines (`css/…` and `js/…`) from each page |
+| **See the street at another hour** | Add `?hour=day`, `?hour=dusk` or `?hour=night` to the address |
 
 </details>
 
@@ -178,15 +193,33 @@ Press <kbd>Ctrl</kbd>+<kbd>F</kbd> (<kbd>⌘</kbd>+<kbd>F</kbd> on a Mac), searc
 
 <br>
 
-The countdown, the highlighted animals and the year change by themselves. The dates are set through 2044 in `TET` in [`js/words.js`](js/words.js), worked out for Vietnam's time zone. In 2030 that puts Tết on February 2, a day before the Chinese New Year.
+The countdown, the highlighted animals, the year and the decorated street change by themselves. The dates are set through 2044 in `TET` in [`js/hour.js`](js/hour.js), worked out for Vietnam's time zone. In 2030 that puts Tết on February 2, a day before the date many calendars show.
 
 </details>
 
 <br>
 
+<a name="made"></a>
+
+<h2 align="center"><img src="images/readme/sign-made.webp" alt="How it was made" height="66"></h2>
+
+<div align="center">
+
+<img src="images/readme/made.webp" alt="The same corner of the street three times: as a wire model, in plain clay, and finished with color and evening light" width="846">
+
+</div>
+
+The street, the bowl, the dice and the food are 3D models, built in Blender with Python and rendered with path tracing, the way animated films are made. The browser only shows pictures, so nothing heavy runs on a guest's phone.
+
+- **The street** is one model with more than 5,000 parts, rendered under three skies. Steam, traffic and glowing signs are added on the page.
+- **The bowl** was filmed frame by frame while it filled up: 132 noodles, seven slices of beef, then the broth. Scrolling plays the film. Each herb is its own layer, so it always lands in the right place.
+- **The turning food** is a strip of small pictures behind a window one picture wide, which the graphics chip slides along almost for free.
+
+<br>
+
 <a name="developers"></a>
 
-<h2 align="center"><img src="images/readme/sign-dev.webp" alt="For developers" width="560"></h2>
+<h2 align="center"><img src="images/readme/sign-dev.webp" alt="For developers" height="66"></h2>
 
 Plain HTML, CSS and JavaScript. No framework, no dependencies, no build step. To run it on your computer:
 
@@ -196,7 +229,11 @@ cd Pho-Saigon-Website
 python3 -m http.server 8000
 ```
 
-Then open http://localhost:8000.
+Then open http://localhost:8000. To run the same check as GitHub:
+
+```bash
+node checks/check.mjs
+```
 
 <details>
 <summary><b>What is in the project</b></summary>
@@ -205,43 +242,52 @@ Then open http://localhost:8000.
 
 ```text
 .
-├── index.html               Home, favorites, a bowl to finish and how to visit
-├── about.html               Story, what we cook and the Vietnamese zodiac
+├── index.html               Home: the street, favorites, a bowl to finish, dice and Tết
+├── about.html               Story, what we cook, a few words of Vietnamese and the zodiac
 ├── menu.html                Favorites and the full menu
 ├── order.html               How to order, and catering
 ├── visit.html               Hours, map, gallery, FAQ, reviews and contact
 ├── 404.html                 Shown for addresses that don't exist
 ├── css/
 │   ├── site.css             Layout, colors and type
-│   ├── glass.css            Glass cards and what drifts behind them
+│   ├── street.css           The street, the sky, awnings and the house number
+│   ├── play.css             The bowl and the dice
+│   ├── glass.css            Glass cards
 │   ├── motion.css           Entrances and touch feedback
-│   ├── 3d.css               3D pictures
-│   └── dish.css             Dish window, cart message and the bowl
+│   ├── 3d.css               Turning pictures
+│   └── dish.css             Dish window and cart message
 ├── js/
 │   ├── hours.js             Opening hours
 │   ├── menu.js              Dishes and prices
 │   ├── words.js             Every sentence, in four languages
+│   ├── hour.js              Day, dusk or night in Lexington, and the dates of Tết
 │   ├── site.js              Menu, search, cart, checkout, hours, Tết and zodiac
-│   ├── glass.js             Drifting pieces, moving light and card tilt
-│   ├── motion.js            Fireworks, coin bursts and the scroll lantern
-│   ├── 3d.js                3D pictures
-│   ├── dish.js              Dish window, cart message and the bowl
-│   └── chat.js              Quick answers
+│   ├── street.js            Traffic, the clock and looking down the street on phones
+│   ├── bowl.js              The bowl that fills up while you scroll
+│   ├── dice.js              Bầu cua, the dice that pick dinner
+│   ├── dish.js              Dish window and cart message
+│   ├── chat.js              Quick answers
+│   ├── glass.js             Moving light and card tilt
+│   ├── motion.js            Fireworks, coin bursts and the bike that follows the scroll
+│   └── 3d.js                Turning pictures
 ├── images/                  Photos, 3D pictures and the pictures on this page
-└── fonts/                   Phudu and Be Vietnam Pro, both drawn for Vietnamese
+├── fonts/                   Phudu and Be Vietnam Pro, both drawn for Vietnamese
+├── checks/check.mjs         Looks for mistakes in hours, menu, wording and links
+└── .github/workflows/       Runs that check after every change
 ```
 
 </details>
 
 <details>
-<summary><b>How the 3D works, and how it stays fast</b></summary>
+<summary><b>How it stays fast, and works for everyone</b></summary>
 
 <br>
 
-- The 3D needs no 3D engine in the browser. Each model was turned a little at a time, photographed at every step, and saved as one long picture. The page slides that picture behind a small window.
-- Each 3D picture loads just before it scrolls into view, and only the ones on screen move. If one cannot load, the flat version stays.
-- The page measures its own frame rate. If it struggles, it switches to a lighter version.
-- Device settings for reduced motion, reduced transparency and high contrast are respected.
+- The welcome loads one picture of the street, about 300 KB, and a smaller one on phones.
+- The film of the bowl loads just before it is needed, first roughly and then every frame. Phones get smaller pictures and every second frame. With data saving on, only the finished bowl loads.
+- Turning pictures load before they scroll into view, and only the ones on screen move.
+- The page measures its own frame rate. If it struggles, it sends no more traffic and lights no more fireworks.
+- Everything works with a keyboard. With reduced motion set on a device, nothing moves by itself, and the bowl stands ready for its herbs.
 
 </details>
 

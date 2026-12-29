@@ -1,4 +1,4 @@
-// The dish window, the "added to your cart" message and the bowl on the home page. Styles are in css/dish.css.
+// The dish window and the "added to your cart" message. Styles are in css/dish.css.
 (function () {
   // ---------- The window ----------
   document.body.insertAdjacentHTML("beforeend", `
@@ -8,7 +8,7 @@
     <div class="dish-stage"></div>
     <div class="dish-info">
       <h2 id="dish-title"></h2>
-      <span class="other"></span>
+      <div class="vi-name"><span class="other"></span><button class="hear" type="button"></button></div>
       <span class="dish-tags"></span>
       <p class="dish-desc"></p>
       <p class="dish-price"></p>
@@ -28,6 +28,9 @@
     $("#dish-title").textContent = dishName(now);
     $(".other", box).textContent = otherName(now);
     $(".other", box).lang = otherLang();
+    $(".hear", box).innerHTML = SPEAKER;
+    $(".hear", box).dataset.say = now.vi;
+    $(".hear", box).setAttribute("aria-label", `${T("hear")}: ${now.vi}`);
     $(".dish-tags", box).innerHTML = tagsHTML(now);
     $(".dish-desc", box).textContent = [now.about && L(now.about), now.section.note && T(now.section.note)].filter(Boolean).join(" ");
     $(".dish-stage", box).innerHTML = (now.photo ? `<img src="images/dishes/${now.photo}.webp" width="340" height="340" alt="">` : '<span class="no-photo"></span>') + (soup && !calm ? '<i class="steam"></i>'.repeat(3) : "");
@@ -95,39 +98,4 @@
     document.body.append(dot);
     dot.animate([{ translate: `${x}px ${y}px`, scale: .6 }, { translate: `${(x + x2) / 2}px ${Math.min(y, y2) - 60}px`, scale: 1.2, offset: .5 }, { translate: `${x2}px ${y2}px`, scale: .5 }], { duration: 700, easing: "cubic-bezier(.4,0,.5,1)" }).finished.then(() => dot.remove(), () => dot.remove());
   });
-
-  // ---------- Finish it your way: herbs go into the bowl ----------
-  const stage = $("#my-bowl");
-  if (!stage) return;
-  // Where each piece lands in the bowl: left %, top %, width %, turn in degrees
-  const SPOTS = {
-    basil: [[24, 26, 17, -30], [58, 18, 15, 40]], sprouts: [[40, 24, 18, 10], [58, 44, 18, 75], [30, 45, 17, -40]], lime: [[68, 30, 13, 15]],
-    jalapeno: [[47, 41, 8, 0], [36, 38, 7, 30], [62, 58, 8, 10], [28, 56, 7, -20]], cilantro: [[50, 14, 15, 160], [18, 40, 14, -60], [46, 54, 15, 20]], onion: [[34, 18, 10, 0], [66, 46, 10, 30], [22, 52, 9, 60], [52, 31, 9, 10]]
-  };
-  const picked = new Set(), buttons = $$("[data-herb]"), said = $("#bowl-said");
-  const tell = () => {
-    const names = [...picked].map(h => T("g_" + h));
-    said.textContent = !names.length ? "" : names.length === buttons.length ? T("bowl_all") : T("bowl_in", { list: names.join(", ") });
-    $("#bowl-reset").classList.toggle("hidden", !names.length);
-    buttons.forEach(b => b.setAttribute("aria-pressed", picked.has(b.dataset.herb)));
-  };
-  function drop(herb, from) {
-    SPOTS[herb].forEach(([x, y, w, turn], i) => {
-      const img = new Image();
-      img.src = `images/3d/${herb}.webp`; img.alt = ""; img.className = "herb"; img.dataset.of = herb;
-      img.style.cssText = `left:${x}%;top:${y}%;width:${w}%;rotate:${turn}deg`;
-      stage.append(img);
-      if (calm || !img.animate) return;
-      const r = stage.getBoundingClientRect(), b = from.getBoundingClientRect(), dx = b.left + b.width / 2 - r.left - r.width * (x + w / 2) / 100, dy = b.top + b.height / 2 - r.top - r.height * (y + 8) / 100;
-      img.animate([{ translate: `${dx}px ${dy}px`, scale: .7, opacity: 0 }, { translate: `${dx * .4}px ${Math.min(dy * .4, 0) - 150}px`, scale: 1.4, opacity: 1, offset: .55 }, { translate: "0 0", scale: .92, offset: .88 }, { translate: "0 0", scale: 1 }], { duration: 760, delay: i * 80, easing: "cubic-bezier(.3,0,.5,1)", fill: "backwards" });
-    });
-  }
-  const take = herb => $$(`.herb[data-of=${herb}]`, stage).forEach(i => i.remove());
-  buttons.forEach(b => b.addEventListener("click", () => {
-    const herb = b.dataset.herb;
-    if (picked.has(herb)) { picked.delete(herb); take(herb); } else { picked.add(herb); drop(herb, b); }
-    tell();
-  }));
-  $("#bowl-reset").addEventListener("click", () => { picked.forEach(take); picked.clear(); tell(); buttons[0].focus(); });
-  document.addEventListener("langchange", tell);
 })();
