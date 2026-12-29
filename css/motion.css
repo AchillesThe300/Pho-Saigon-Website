@@ -1,0 +1,66 @@
+/* Motion: entrances, page changes, the scroll lantern and touch feedback. Works together with js/motion.js.
+   To switch it off, remove both lines from each page. Nothing here runs for visitors who ask for less motion. */
+
+:root {
+  --snap: cubic-bezier(.2, .8, .2, 1);   /* most things: quick, no overshoot */
+  --spring: cubic-bezier(.34, 1.56, .64, 1);   /* small, happy moments */
+  --step: 45ms;   /* time between items that enter one after another */
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  /* ---------- Changing pages: the header stays, the page glides ---------- */
+  @view-transition { navigation: auto; }
+  header.site { view-transition-name: site-header; }
+  .mobile-bar { view-transition-name: quick-bar; }
+  ::view-transition-old(root) { animation: pageOut .18s ease both; }
+  ::view-transition-new(root) { animation: pageIn .42s var(--snap) both; }
+
+  /* ---------- Welcome: the name lands letter by letter ---------- */
+  .entering .hero :is(h1, .hero-bowl, .lantern) { visibility: hidden; }   /* set in the <head> of index.html until motion.js starts, 2 seconds at most */
+  .hero h1 .word { display: inline-block; white-space: nowrap; }
+  .hero h1 .letter { display: inline-block; animation: letterIn .7s var(--spring) backwards; animation-delay: calc(.25s + var(--i) * 60ms); }
+  .fireworks { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 0; pointer-events: none; }
+  .burst { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 300; pointer-events: none; }
+
+  /* ---------- The ribbon: keeps moving ---------- */
+  .ribbon.rolling { overflow: hidden; padding-left: 0; padding-right: 0; }
+  .strip-track { display: flex; width: max-content; animation: ribbon var(--time, 30s) linear infinite; }
+  .strip-set { flex: none; white-space: nowrap; }
+
+  /* ---------- A yellow line and a small lantern follow the scroll ---------- */
+  .scroll-line { position: absolute; left: 0; right: 0; bottom: -2px; height: 3px; pointer-events: none; }
+  .scroll-line i { position: absolute; inset: 0; background: linear-gradient(90deg, #ffc52f, #ffe9a8); transform: scaleX(var(--p, 0)); transform-origin: left; }
+  .scroll-line b { position: absolute; left: 0; top: 1px; width: 22px; height: 40px; margin-left: -11px; transform-origin: 50% 0; opacity: 0; transition: opacity .3s ease; }
+  .scroll-line b.on { opacity: 1; }
+  .scroll-line svg { display: block; width: 100%; height: 100%; filter: drop-shadow(0 4px 8px rgba(255, 150, 60, .55)); }
+
+  /* ---------- Menu: dishes arrive one after another ---------- */
+  .glass-on .menu-card.lit:not(.settled) .item:nth-child(-n+12) { animation: dishIn .5s var(--snap) backwards; animation-delay: calc(.12s + min(var(--i, 0), 8) * var(--step)); }
+
+  /* ---------- Adding a dish: a gold coin flies to the cart ---------- */
+  .fly-dot { width: 28px; height: 28px; margin: -14px 0 0 -14px; border-radius: 50%; background: radial-gradient(circle at 30% 30%, #fff3c4, #ffc52f 55%, #c98a10); box-shadow: inset 0 0 0 3px rgba(143, 7, 34, .3); }
+
+  /* ---------- Small things that respond ---------- */
+  .btn, .add-btn, .menu-tabs button, .lang button, .cart-btn, .nav-btn, .qty button, .mobile-bar a { transition-property: transform, box-shadow, background, background-color, color, border-color, scale; transition-duration: .2s; }
+  :is(.btn, .add-btn, .menu-tabs button, .lang button, .cart-btn, .nav-btn, .qty button, .chat-fab):active { scale: .93; }
+  .nav-open .nav-panel :is(nav a, .lang) { animation: linkIn .38s var(--snap) backwards; animation-delay: calc(var(--i, 0) * var(--step)); }
+  .zodiac-item:is(:hover, :focus-visible, [aria-expanded=true]) .zpic { animation: hop .7s var(--spring); }
+  .map-pin { animation: pinDrop 2.6s ease-in-out infinite; }
+  #hours tr.today td { animation: todayGlow 3s ease-in-out infinite; }
+  [data-status].is-open::before { animation: openPulse 2s ease-out infinite; }
+  .mobile-bar a + a { position: relative; overflow: hidden; }
+  .mobile-bar a + a::after { pointer-events: none; content: ""; position: absolute; inset: 0; background: linear-gradient(105deg, transparent 35%, rgba(255, 255, 255, .65) 50%, transparent 65%); transform: translateX(-110%); animation: sweep 5s ease-in-out infinite; }
+  .find-note:not(:empty) { animation: linkIn .3s var(--snap); }
+
+  @keyframes pageOut { to { opacity: 0; transform: translateY(-12px); } }
+  @keyframes pageIn { from { opacity: 0; transform: translateY(26px); } }
+  @keyframes letterIn { from { opacity: 0; transform: translateY(-46px) rotate(-14deg) scale(1.5); } }
+  @keyframes ribbon { to { transform: translateX(calc(var(--set) * -1)); } }
+  @keyframes dishIn { from { opacity: 0; transform: translateX(-18px); } }
+  @keyframes linkIn { from { opacity: 0; transform: translateY(-8px); } }
+  @keyframes hop { 0%, 100% { transform: none; } 35% { transform: translateY(-14px) rotate(-10deg) scale(1.15); } 65% { transform: translateY(0) rotate(7deg); } }
+  @keyframes pinDrop { 0%, 60%, 100% { transform: none; } 75% { transform: translateY(-12px); } 88% { transform: translateY(0) scaleY(.88); } }
+  @keyframes todayGlow { 50% { background-color: rgba(255, 197, 47, .5); } }
+  @keyframes openPulse { from { box-shadow: 0 0 0 0 rgba(44, 154, 75, .55); } to { box-shadow: 0 0 0 11px rgba(44, 154, 75, 0); } }
+  @keyframes sweep { 0%, 60% { transform: translateX(-110%); } 90%, 100% { transform: translateX(110%); } }
+}

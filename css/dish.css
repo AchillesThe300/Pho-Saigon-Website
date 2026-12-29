@@ -1,0 +1,71 @@
+/* The dish window, the "added to your cart" message and the bowl on the home page. Works together with js/dish.js. */
+
+.fav-card, #menu-grid .item { cursor: pointer; }
+.item:hover .dish-open { color: var(--red); text-decoration: underline; text-decoration-color: var(--sign); text-decoration-thickness: 2px; text-underline-offset: 4px; }
+.plate img { transition: rotate .7s cubic-bezier(.2, .8, .2, 1), scale .5s ease; }
+@media (hover: hover) and (prefers-reduced-motion: no-preference) { .fav-card:hover .plate img { rotate: 14deg; scale: 1.06; } }
+
+/* ---------- The window ---------- */
+.dish-panel { display: grid; grid-template-columns: 1fr 1.1fr; max-width: 860px; padding: 0; overflow: hidden; }
+.dish-panel .close { z-index: 3; }
+.dish-stage { position: relative; display: grid; place-items: center; min-height: 420px; overflow: hidden; background: radial-gradient(circle at 50% 46%, #2b8e7b, var(--awning-2) 46%, var(--awning)); }
+.dish-stage::before { content: ""; position: absolute; inset: 0; background: var(--sign); opacity: .16; -webkit-mask: var(--tile) center / 74px; mask: var(--tile) center / 74px; }
+.dish-stage img, .dish-stage .no-photo { position: relative; width: 82%; max-width: 330px; height: auto; aspect-ratio: 1; border-radius: 50%; box-shadow: 0 22px 44px rgba(7, 31, 27, .5); }
+.dish-stage .no-photo { background-size: 46%, auto; }
+.dish-stage .steam { top: 10%; }
+.dish-info { display: flex; flex-direction: column; padding: 34px 30px 24px; }
+.dish-info h2 { margin: 0 40px 0 0; font-size: 2rem; }
+.dish-info .other { font-size: 1.08rem; }
+.dish-tags .tags { margin-top: 10px; } .dish-tags .tag { font-size: .88rem; }
+.dish-desc { margin: 12px 0; color: var(--muted); }
+.dish-price { margin: auto 0 14px; font: 800 1.9rem/1 var(--display); }
+.dish-buy { display: flex; align-items: center; gap: 14px; }
+.dish-buy .qty button { width: 46px; height: 46px; } .dish-buy .qty button:disabled { opacity: .4; cursor: default; } .dish-buy .qty strong { font-size: 1.15rem; min-width: 38px; }
+#dish-add { flex: 1; padding-inline: 14px; }
+.dish-where { align-self: center; margin-top: 10px; padding: 9px 10px; border: 0; background: none; color: var(--red); font-weight: 600; text-decoration: underline; text-underline-offset: 4px; cursor: pointer; }
+@media (prefers-reduced-motion: no-preference) {
+  #dish-modal.open .dish-stage > :is(img, .no-photo) { animation: plateIn .7s cubic-bezier(.2, .9, .25, 1.15) both; }
+  @keyframes plateIn { from { opacity: 0; transform: translateY(46px) scale(.55) rotate(-24deg); } }
+}
+/* On phones it comes up from the bottom, and the button stays in reach */
+@media (max-width: 640px) {
+  #dish-modal { padding: 40px 0 0; }
+  .dish-panel { grid-template-columns: 1fr; margin: auto 0 0; border-radius: 26px 26px 0 0; overflow: visible; }
+  .dish-stage { min-height: 236px; border-radius: 26px 26px 0 0; } .dish-stage img, .dish-stage .no-photo { width: 206px; }
+  .dish-info { padding: 20px 18px 8px; } .dish-info h2 { margin-right: 0; font-size: 1.7rem; }
+  .dish-buy { position: sticky; bottom: 0; z-index: 2; gap: 10px; margin: 0 -18px; padding: 12px 18px; background: #fbfffd; box-shadow: 0 -8px 18px -8px rgba(7, 31, 27, .22); }
+}
+
+/* ---------- "Added to your cart" ---------- */
+.added { position: fixed; z-index: 90; left: 50%; bottom: 26px; display: flex; align-items: center; gap: 6px; max-width: calc(100vw - 24px); padding: 8px 8px 8px 22px; border: 1px solid var(--sign); border-radius: 99px; background: var(--awning); color: #fff; box-shadow: 0 16px 38px rgba(7, 31, 27, .45); opacity: 0; visibility: hidden; transform: translate(-50%, 24px); transition: opacity .25s, transform .35s cubic-bezier(.2, .9, .25, 1.2), visibility .25s; }
+.added.show { opacity: 1; visibility: visible; transform: translate(-50%, 0); }
+.added button { flex: none; min-height: 44px; padding: 8px 16px; border: 0; border-radius: 99px; background: none; color: var(--sign-soft); font-weight: 600; cursor: pointer; }
+.added [data-view] { background: var(--sign); color: var(--awning); }
+@media (max-width: 640px) { .added { bottom: 74px; width: calc(100vw - 24px); padding-left: 16px; border-radius: 20px; font-size: .92rem; line-height: 1.35; } .added span { flex: 1; } .added button { padding: 8px 11px; } }
+
+/* ---------- Finish it your way ---------- */
+.kitchen { overflow: hidden; padding: 60px 0; background: radial-gradient(ellipse at 74% 60%, #2b8e7b, var(--awning-2) 42%, var(--awning) 80%); color: #fff; }
+.kitchen::before { content: ""; position: absolute; inset: 0; background: var(--sign); opacity: .09; -webkit-mask: var(--tile) center / 88px; mask: var(--tile) center / 88px; }
+.kitchen .wrap { display: grid; grid-template-columns: .9fr 1.1fr; align-items: center; gap: 24px 50px; }
+.kitchen .section-title { margin: 0 0 12px; color: var(--sign); text-align: left; }
+.kitchen .lead { margin: 0 0 22px; color: #e6f6f1; text-align: left; text-wrap: pretty; }
+.herbs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+.herbs button { display: grid; justify-items: center; gap: 2px; padding: 8px 6px 10px; border: 1.5px solid rgba(255, 255, 255, .4); border-radius: 18px; background: rgba(7, 31, 27, .3); color: #fff; font-weight: 600; font-size: .95rem; line-height: 1.25; cursor: pointer; transition: background .2s, border-color .2s, scale .2s; }
+.herbs button:hover { background: rgba(7, 31, 27, .5); } .herbs button:active { scale: .94; }
+.herbs button[aria-pressed=true] { border-color: var(--sign); background: linear-gradient(rgba(255, 197, 47, .16), rgba(255, 197, 47, .16)), rgba(7, 31, 27, .3); }
+.herbs img { width: 68px; height: 68px; }
+.bowl-foot { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-top: 20px; }
+.bowl-said { order: 1; flex-basis: 100%; min-height: 1.6em; margin: 0; font-weight: 600; color: var(--sign-soft); }
+#bowl-reset { min-height: 48px; padding: 8px 14px; border: 0; background: none; color: #fff; font-weight: 600; text-decoration: underline; text-underline-offset: 4px; cursor: pointer; }
+.my-bowl { position: relative; width: 100%; max-width: 620px; margin: 0 auto; aspect-ratio: 900 / 720; filter: drop-shadow(0 34px 30px rgba(7, 31, 27, .5)); }
+.my-bowl > img:first-child { width: 100%; height: auto; }
+.herb { position: absolute; height: auto; aspect-ratio: 1; }
+.my-bowl .steam { z-index: 2; top: -6%; width: 60px; height: 150px; margin-left: -30px; opacity: 0; } .my-bowl .steam:nth-of-type(2) { margin-left: -130px; } .my-bowl .steam:nth-of-type(3) { margin-left: 70px; }
+@media (max-width: 860px) {
+  .kitchen .wrap { grid-template-columns: 1fr; }
+  .kitchen .section-title, .kitchen .lead { text-align: center; margin-bottom: 0; } .kitchen .lead { margin-inline: auto; }
+  .kitchen-text { display: contents; } .kitchen-text > :is(h2, p) { order: 0; } .my-bowl { order: 1; max-width: 460px; } .herbs { order: 2; } .bowl-foot { order: 3; justify-content: center; text-align: center; margin-top: 0; }
+}
+@media (max-width: 640px) { .herbs { gap: 8px; } .herbs img { width: 58px; height: 58px; } .herbs button { font-size: .88rem; } }
+/* Out of the way while a window is open */
+body:has(.overlay.open) .added { opacity: 0; visibility: hidden; }
