@@ -48,7 +48,7 @@
     draw();
     openModal("dish-modal");
   };
-  document.addEventListener("langchange", () => { if (now) draw(); });
+  document.addEventListener("langchange", () => { if (now) draw(); hide(); });
   document.addEventListener("click", e => {
     const step = e.target.closest("#dish-modal [data-step]"), card = e.target.closest(".fav-card"), row = e.target.closest("#menu-grid .item");
     if (step) { qty = Math.max(1, Math.min(20, qty + Number(step.dataset.step))); count(); return; }
