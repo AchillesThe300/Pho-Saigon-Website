@@ -1,49 +1,25 @@
 <div align="center">
 
-<a href="https://achillesthe300.github.io/Pho-Saigon-Website/"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/AchillesThe300/Pho-Saigon-Website/main/images/readme/street-night.webp"><img src="images/readme/street-day.webp" alt="A street in Saigon. Between tall houses with balconies stands Pho Saigon, with a green awning and a giant bowl of phở steaming on its roof. People eat on small plastic stools, and motorbikes ride by, one of them delivering phở." width="100%"></picture></a>
+# Pho Saigon
 
-A website for **Pho Saigon**, a Vietnamese restaurant in Lexington, Kentucky.<br>
+A website for a Vietnamese restaurant in Lexington, Kentucky.<br>
 Walk down the street, finish a bowl of phở, shake the dice for dinner, and order in four languages.
 
 <a href="https://achillesthe300.github.io/Pho-Saigon-Website/"><img src="images/readme/btn-visit.webp" alt="Visit the website" height="50"></a> <a href="https://achillesthe300.github.io/Pho-Saigon-Website/menu.html"><img src="images/readme/btn-menu.webp" alt="See the menu" height="50"></a>
+
+<a href="https://achillesthe300.github.io/Pho-Saigon-Website/"><picture><source media="(prefers-reduced-motion: reduce) and (prefers-color-scheme: dark)" srcset="images/readme/house-night-still.webp"><source media="(prefers-reduced-motion: reduce)" srcset="images/readme/house-day-still.webp"><source media="(prefers-color-scheme: dark)" srcset="images/readme/house-night.webp"><img src="images/readme/house-day.webp" alt="A tall, narrow Saigon house with one wall taken away, so every room shows. A giant bowl of phở and a herb garden stand on the roof. Below are a dining room, a family at Tết, and the shop with its kitchen. A phở cart waits on the pavement." width="760"></picture></a>
+
+This page is a Saigon house, with a room for each part. Start on the roof and walk down.
+
+[What guests can do](#features) &nbsp;|&nbsp; [Pick a dish](#dishes) &nbsp;|&nbsp; [Tết](#tet) &nbsp;|&nbsp; [Ordering](#ordering) &nbsp;|&nbsp; [Come see us](#visit)<br>
+[Change something](#change) &nbsp;|&nbsp; [How it was made](#made) &nbsp;|&nbsp; [For developers](#developers)
 
 [![Check the website](https://github.com/AchillesThe300/Pho-Saigon-Website/actions/workflows/check.yml/badge.svg)](https://github.com/AchillesThe300/Pho-Saigon-Website/actions/workflows/check.yml)
 ![No build step](https://img.shields.io/badge/build%20step-none-174a9c)
 ![No dependencies](https://img.shields.io/badge/dependencies-none-174a9c)
 [![License: PolyForm Noncommercial](https://img.shields.io/badge/license-PolyForm%20Noncommercial-174a9c)](LICENSE)
 
-[Pick a dish](#dishes) &nbsp;|&nbsp; [Features](#features) &nbsp;|&nbsp; [Ordering](#ordering) &nbsp;|&nbsp; [Tết](#tet) &nbsp;|&nbsp; [Come see us](#visit) &nbsp;|&nbsp; [Change something](#change) &nbsp;|&nbsp; [How it was made](#made) &nbsp;|&nbsp; [For developers](#developers)
-
-<br>
-
-<a href="https://achillesthe300.github.io/Pho-Saigon-Website/about.html"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/AchillesThe300/Pho-Saigon-Website/main/images/readme/door-about-night.webp"><img src="images/readme/door-about-day.webp" alt="Chuyện quán, our story. Opens the About page." width="17.5%"></picture></a><a href="https://achillesthe300.github.io/Pho-Saigon-Website/menu.html"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/AchillesThe300/Pho-Saigon-Website/main/images/readme/door-menu-night.webp"><img src="images/readme/door-menu-day.webp" alt="Thực đơn, the menu, behind a phở cart. Opens the menu." width="17.65%"></picture></a><a href="https://achillesthe300.github.io/Pho-Saigon-Website/"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/AchillesThe300/Pho-Saigon-Website/main/images/readme/door-home-night.webp"><img src="images/readme/door-home-day.webp" alt="Pho Saigon, with neon in the window and a cat on the awning. Opens the home page." width="29.65%"></picture></a><a href="https://achillesthe300.github.io/Pho-Saigon-Website/order.html"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/AchillesThe300/Pho-Saigon-Website/main/images/readme/door-order-night.webp"><img src="images/readme/door-order-day.webp" alt="Đặt món, order. Opens how to order." width="17.65%"></picture></a><a href="https://achillesthe300.github.io/Pho-Saigon-Website/visit.html"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/AchillesThe300/Pho-Saigon-Website/main/images/readme/door-visit-night.webp"><img src="images/readme/door-visit-day.webp" alt="Ghé quán, visit. Opens hours, map and contact." width="17.5%"></picture></a>
-
-Every shop is a door. Press one to go in.
-
-<sub>The street follows your GitHub: day in light mode, night in dark mode.</sub>
-
-</div>
-
-<br>
-
-<a name="dishes"></a>
-
-<h2 align="center"><img src="images/readme/sign-dishes.webp" alt="Pick a dish" height="66"></h2>
-
-<div align="center">
-
-Press a dish to open it on the menu and add it to a cart.
-
-<a href="https://achillesthe300.github.io/Pho-Saigon-Website/menu.html?dish=Noodle%20Soup%20with%20Eye%20Round%20Steak"><img src="images/readme/dish-pho-tai.webp" alt="Phở tái, Noodle Soup with Eye Round Steak" width="196"></a>
-<a href="https://achillesthe300.github.io/Pho-Saigon-Website/menu.html?dish=Fresh%20Spring%20Rolls"><img src="images/readme/dish-goi-cuon.webp" alt="Gỏi cuốn tôm thịt, Fresh Spring Rolls" width="196"></a>
-<a href="https://achillesthe300.github.io/Pho-Saigon-Website/menu.html?dish=Grilled%20Pork%20Sandwich"><img src="images/readme/dish-banh-mi.webp" alt="Bánh mì, Grilled Pork Sandwich" width="196"></a>
-<a href="https://achillesthe300.github.io/Pho-Saigon-Website/menu.html?dish=Crab%20Rangoon"><img src="images/readme/dish-crab-rangoon.webp" alt="Hoành thánh cua phô mai, Crab Rangoon" width="196"></a>
-<a href="https://achillesthe300.github.io/Pho-Saigon-Website/menu.html?dish=Vietnamese%20Pancake"><img src="images/readme/dish-banh-xeo.webp" alt="Bánh xèo, Vietnamese Pancake" width="196"></a>
-<a href="https://achillesthe300.github.io/Pho-Saigon-Website/menu.html?dish=Vietnamese%20Egg%20Rolls"><img src="images/readme/dish-cha-gio.webp" alt="Chả giò, Vietnamese Egg Rolls" width="196"></a>
-<a href="https://achillesthe300.github.io/Pho-Saigon-Website/menu.html?dish=Bubble%20Milk%20Tea"><img src="images/readme/dish-tra-sua.webp" alt="Trà sữa trân châu, Bubble Milk Tea" width="196"></a>
-<a href="https://achillesthe300.github.io/Pho-Saigon-Website/menu.html?dish=Vietnamese%20Iced%20Coffee%20with%20Condensed%20Milk"><img src="images/readme/dish-ca-phe.webp" alt="Cà phê sữa đá, Vietnamese Iced Coffee" width="196"></a>
-
-All 105 dishes and drinks open like this.
+<sub>It is day here in light mode and night in dark mode.</sub>
 
 </div>
 
@@ -51,44 +27,75 @@ All 105 dishes and drinks open like this.
 
 <a name="features"></a>
 
-<h2 align="center"><img src="images/readme/sign-features.webp" alt="What guests can do" height="66"></h2>
+<a href="https://achillesthe300.github.io/Pho-Saigon-Website/#kitchen"><picture><source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="images/readme/room-roof-night-phone.webp"><source media="(max-width: 600px)" srcset="images/readme/room-roof-day-phone.webp"><source media="(prefers-color-scheme: dark)" srcset="images/readme/room-roof-night.webp"><img src="images/readme/room-roof-day.webp" alt="The roof: a giant bowl of phở, someone watering boxes of herbs, a lime tree, a cat, washing on the line and a steel water tank" width="100%"></picture></a>
+
+## What guests can do
+
+- **The street keeps time.** The website opens on a street in Saigon, by day, at dusk or at night, as it is in Lexington right now. Its shops are doors to [the story](https://achillesthe300.github.io/Pho-Saigon-Website/about.html), [the menu](https://achillesthe300.github.io/Pho-Saigon-Website/menu.html), [ordering](https://achillesthe300.github.io/Pho-Saigon-Website/order.html) and [the visit page](https://achillesthe300.github.io/Pho-Saigon-Website/visit.html).
+- **Finish a bowl your way.** [A bowl of phở](https://achillesthe300.github.io/Pho-Saigon-Website/#kitchen) fills up as you scroll: noodles, beef, then hot broth. The bean sprouts, basil, jalapeño, onions, cilantro and lime are up to you.
+- **Shake for dinner.** [Bầu cua](https://achillesthe300.github.io/Pho-Saigon-Website/#dice), the dice game of Tết, picks three dishes.
+- **Search any language**, with or without accents, and by label.
+- **Say it like a regular.** Every dish has its Vietnamese name. Phones with a Vietnamese voice read it out.
+- **A cart that helps.** It waits 12 hours, can be undone, and can be sent to a friend.
 
 <div align="center">
 
-<a href="https://achillesthe300.github.io/Pho-Saigon-Website/#kitchen"><img src="images/readme/bowl.webp" alt="A bowl of phở fills up: rice noodles, thin slices of beef, hot broth. Then bean sprouts, basil, jalapeño, onions, cilantro and lime drop in one by one." width="846"></a>
-
-<br><br>
-
-<img src="images/readme/f-hour.webp" alt="The street keeps time. Day, dusk or night, as it is in Lexington right now." width="416">
-<img src="images/readme/f-bowl.webp" alt="Finish a bowl your way. It fills up as you scroll. Then the herbs are up to you." width="416">
-<img src="images/readme/f-dice.webp" alt="Shake for dinner. Bầu cua, the dice game of Tết, picks three dishes." width="416">
-<img src="images/readme/f-search.webp" alt="Search any language, with or without accents, and by label." width="416">
-<img src="images/readme/f-say.webp" alt="Say it like a regular. Every dish has its Vietnamese name. Phones with a Vietnamese voice read it out." width="416">
-<img src="images/readme/f-cart.webp" alt="A cart that helps. It waits 12 hours, can be undone, and can be sent to a friend." width="416">
-
-<br><br>
-
-<img src="images/readme/phones.webp" alt="Three phones: the street at night, a finished bowl of phở, and three dice on a red plate" width="820">
-
-<br>
+<img src="images/readme/phones.webp" alt="Three phones: the street at night, a finished bowl of phở, and three dice on a red plate" width="640">
 
 Everything is written in English, Vietnamese, Spanish and French.
 
-<img src="images/readme/languages.webp" alt="The home page in English by day, in Vietnamese at dusk, in Spanish at night with fireworks, and in French" width="846">
+<img src="images/readme/languages.webp" alt="The home page in English by day, in Vietnamese at dusk, in Spanish at night with fireworks, and in French" width="640">
 
 </div>
+
+<br>
+
+<a name="dishes"></a>
+
+<a href="https://achillesthe300.github.io/Pho-Saigon-Website/menu.html"><picture><source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="images/readme/room-dining-night-phone.webp"><source media="(max-width: 600px)" srcset="images/readme/room-dining-day-phone.webp"><source media="(prefers-color-scheme: dark)" srcset="images/readme/room-dining-night.webp"><img src="images/readme/room-dining-day.webp" alt="The dining room: friends share spring rolls and phở at a long table, two people eat bánh mì, and three sit around a hot pot" width="100%"></picture></a>
+
+## Pick a dish
+
+Press a dish to open it on the menu and add it to a cart. All 105 dishes and drinks open like this.
+
+<div align="center">
+
+<a href="https://achillesthe300.github.io/Pho-Saigon-Website/menu.html?dish=Noodle%20Soup%20with%20Eye%20Round%20Steak"><picture><source media="(prefers-color-scheme: dark)" srcset="images/readme/dish-pho-tai-night.webp"><img src="images/readme/dish-pho-tai-day.webp" alt="Phở tái, Noodle Soup with Eye Round Steak" width="168"></picture></a>
+<a href="https://achillesthe300.github.io/Pho-Saigon-Website/menu.html?dish=Fresh%20Spring%20Rolls"><picture><source media="(prefers-color-scheme: dark)" srcset="images/readme/dish-goi-cuon-night.webp"><img src="images/readme/dish-goi-cuon-day.webp" alt="Gỏi cuốn tôm thịt, Fresh Spring Rolls" width="168"></picture></a>
+<a href="https://achillesthe300.github.io/Pho-Saigon-Website/menu.html?dish=Grilled%20Pork%20Sandwich"><picture><source media="(prefers-color-scheme: dark)" srcset="images/readme/dish-banh-mi-night.webp"><img src="images/readme/dish-banh-mi-day.webp" alt="Bánh mì thịt nướng, Grilled Pork Sandwich" width="168"></picture></a>
+<a href="https://achillesthe300.github.io/Pho-Saigon-Website/menu.html?dish=Crab%20Rangoon"><picture><source media="(prefers-color-scheme: dark)" srcset="images/readme/dish-crab-rangoon-night.webp"><img src="images/readme/dish-crab-rangoon-day.webp" alt="Hoành thánh cua phô mai, Crab Rangoon" width="168"></picture></a>
+<a href="https://achillesthe300.github.io/Pho-Saigon-Website/menu.html?dish=Vietnamese%20Pancake"><picture><source media="(prefers-color-scheme: dark)" srcset="images/readme/dish-banh-xeo-night.webp"><img src="images/readme/dish-banh-xeo-day.webp" alt="Bánh xèo, Vietnamese Pancake" width="168"></picture></a>
+<a href="https://achillesthe300.github.io/Pho-Saigon-Website/menu.html?dish=Vietnamese%20Egg%20Rolls"><picture><source media="(prefers-color-scheme: dark)" srcset="images/readme/dish-cha-gio-night.webp"><img src="images/readme/dish-cha-gio-day.webp" alt="Chả giò, Vietnamese Egg Rolls" width="168"></picture></a>
+<a href="https://achillesthe300.github.io/Pho-Saigon-Website/menu.html?dish=Bubble%20Milk%20Tea"><picture><source media="(prefers-color-scheme: dark)" srcset="images/readme/dish-tra-sua-night.webp"><img src="images/readme/dish-tra-sua-day.webp" alt="Trà sữa trân châu, Bubble Milk Tea" width="168"></picture></a>
+<a href="https://achillesthe300.github.io/Pho-Saigon-Website/menu.html?dish=Vietnamese%20Iced%20Coffee%20with%20Condensed%20Milk"><picture><source media="(prefers-color-scheme: dark)" srcset="images/readme/dish-ca-phe-night.webp"><img src="images/readme/dish-ca-phe-day.webp" alt="Cà phê sữa đá, Vietnamese Iced Coffee" width="168"></picture></a>
+
+</div>
+
+<br>
+
+<a name="tet"></a>
+
+<a href="https://achillesthe300.github.io/Pho-Saigon-Website/#tet"><picture><source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="images/readme/room-tet-night-phone.webp"><source media="(max-width: 600px)" srcset="images/readme/room-tet-day-phone.webp"><source media="(prefers-color-scheme: dark)" srcset="images/readme/room-tet-night.webp"><img src="images/readme/room-tet-day.webp" alt="The family room at Tết: a yellow mai tree hung with red envelopes, an altar with fruit and candles, a family playing bầu cua on a mat, and a grandmother giving lucky money to two children" width="100%"></picture></a>
+
+## Tết and the zodiac
+
+The home page counts the days to Tết, and the red envelope holds a wish. Three weeks before Tết the whole street dresses up. [Have a look now](https://achillesthe300.github.io/Pho-Saigon-Website/?tet=1).
+
+<div align="center">
+
+<img src="images/readme/zodiac-1.webp" alt="Rat, Buffalo, Tiger, Cat, Dragon and Snake" width="400"> <img src="images/readme/zodiac-2.webp" alt="Horse, Goat, Monkey, Rooster, Dog and Pig" width="400">
+
+</div>
+
+The Vietnamese zodiac has a Cat where others have a Rabbit, and a Water Buffalo in place of the Ox.
 
 <br>
 
 <a name="ordering"></a>
 
-<h2 align="center"><img src="images/readme/sign-order.webp" alt="From menu to table" height="66"></h2>
+<a href="https://achillesthe300.github.io/Pho-Saigon-Website/order.html"><picture><source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="images/readme/room-shop-night-phone.webp"><source media="(max-width: 600px)" srcset="images/readme/room-shop-day-phone.webp"><source media="(prefers-color-scheme: dark)" srcset="images/readme/room-shop-night.webp"><img src="images/readme/room-shop-day.webp" alt="The shop and its kitchen: guests eat phở, one orders at the counter, a delivery moped waits by the stairs, and two cooks stir big pots and cut herbs" width="100%"></picture></a>
 
-<div align="center">
-
-<img src="images/readme/ordering.webp" alt="Three phones: the phở section of the menu, a cart with small extras, and a checkout with pickup, delivery and a time" width="820">
-
-</div>
+## From menu to table
 
 - **Times follow the opening hours.** While the restaurant is open, checkout offers "as soon as possible" and every 15 minutes until closing. When the kitchen is done for the day, it says so, and the cart waits.
 - **The order is written up in English and Vietnamese**, so the kitchen reads every order the same way.
@@ -97,34 +104,15 @@ Everything is written in English, Vietnamese, Spanish and French.
 > [!IMPORTANT]
 > This website does not send orders to the kitchen. It writes the order up, and the guest places it on the restaurant's [ordering page](https://phosaigon-ky.com/menu) or by phone. It never asks for card details.
 
-<br>
-
-<a name="tet"></a>
-
-<h2 align="center"><img src="images/readme/sign-tet.webp" alt="Tết and the zodiac" height="66"></h2>
-
 <div align="center">
 
-<a href="https://achillesthe300.github.io/Pho-Saigon-Website/#tet"><img src="images/readme/tet.webp" alt="The days until Tết under branches of yellow mai and pink đào, and an open lucky envelope with a wish" width="846"></a>
-
-The home page counts the days to Tết, and the red envelope holds a wish.<br>
-Three weeks before Tết the whole street dresses up. [Have a look now](https://achillesthe300.github.io/Pho-Saigon-Website/?tet=1).
-
-<br>
-
-<img src="images/readme/zodiac.webp" alt="The twelve animals of the Vietnamese zodiac: Rat, Buffalo, Tiger, Cat, Dragon, Snake, Horse, Goat, Monkey, Rooster, Dog and Pig" width="820">
-
-The Vietnamese zodiac has a Cat where others have a Rabbit, and a Water Buffalo in place of the Ox.
+<img src="images/readme/ordering.webp" alt="Three phones: the phở section of the menu, a cart with small extras, and a checkout with pickup, delivery and a time" width="640">
 
 </div>
 
-<br>
-
 <a name="visit"></a>
 
-<h2 align="center"><img src="images/readme/sign-visit.webp" alt="Come see us" height="66"></h2>
-
-<div align="center">
+## Come see us
 
 <table>
 <tr><td><b>Find us</b></td><td><a href="https://www.google.com/maps/dir/?api=1&destination=Pho+Saigon%2C+1555+E+New+Circle+Rd+%23162%2C+Lexington%2C+KY+40509">1555 E New Circle Rd #162, Lexington, KY 40509</a></td></tr>
@@ -133,13 +121,11 @@ The Vietnamese zodiac has a Cat where others have a Rabbit, and a Water Buffalo 
 <tr><td><b>Eat</b></td><td>Dine in, carry out or delivery. Catering for parties and offices</td></tr>
 </table>
 
-</div>
-
 <br>
 
 <a name="change"></a>
 
-<h2 align="center"><img src="images/readme/sign-change.webp" alt="Change something" height="66"></h2>
+## Change something
 
 Everything can be edited right here on GitHub, with nothing to install. Sign in, press a button, make the change, and click **Commit changes**. It is live in about a minute, though some visitors may see the old version for up to 10 minutes.
 
@@ -201,15 +187,11 @@ The countdown, the highlighted animals, the year and the decorated street change
 
 <a name="made"></a>
 
-<h2 align="center"><img src="images/readme/sign-made.webp" alt="How it was made" height="66"></h2>
+<picture><source media="(max-width: 600px)" srcset="images/readme/made-phone.webp"><img src="images/readme/made.webp" alt="The ground floor of the house three times: as a wire model, in plain clay, and finished with color and light" width="100%"></picture>
 
-<div align="center">
+## How it was made
 
-<img src="images/readme/made.webp" alt="The same corner of the street three times: as a wire model, in plain clay, and finished with color and evening light" width="846">
-
-</div>
-
-The street, the bowl, the dice and the food are 3D models, built in Blender with Python and rendered with path tracing, the way animated films are made. The browser only shows pictures, so nothing heavy runs on a guest's phone.
+The street, the bowl, the dice and the food are 3D models, built in Blender with Python and rendered with path tracing, the way animated films are made. So is the house on this page. The browser only shows pictures, so nothing heavy runs on a guest's phone.
 
 - **The street** is one model with more than 5,000 parts, rendered under three skies. Steam, traffic and glowing signs are added on the page.
 - **The bowl** was filmed frame by frame while it filled up: 132 noodles, seven slices of beef, then the broth. Scrolling plays the film. Each herb is its own layer, so it always lands in the right place.
@@ -219,7 +201,7 @@ The street, the bowl, the dice and the food are 3D models, built in Blender with
 
 <a name="developers"></a>
 
-<h2 align="center"><img src="images/readme/sign-dev.webp" alt="For developers" height="66"></h2>
+## For developers
 
 Plain HTML, CSS and JavaScript. No framework, no dependencies, no build step. To run it on your computer:
 
@@ -301,4 +283,8 @@ The Pho Saigon name, logo, menu and photos belong to the restaurant and are not 
 
 <br>
 
-<a href="https://achillesthe300.github.io/Pho-Saigon-Website/"><img src="images/readme/footer.webp" alt="Hẹn gặp lại! See you again!" width="100%"></a>
+<div align="center">
+
+**Hẹn gặp lại!** See you again!
+
+</div>
